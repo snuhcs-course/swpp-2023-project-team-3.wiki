@@ -1,17 +1,20 @@
-# Document Revision History
+> # Document Revision History
 #### 2023.10.08 ver 0.00
 
 ***
-# System Architecture
+> # System Architecture
 
 ## MVVM
 ### View Details
 ### Model Details
 
-# Implementation Details
+> # Implementation Details
 ## Frontend Details
 ## Backend Details
+## ML/DL model Details
+#### 1. FashionClip Model
+#### 2. GPT Model 
 
-# Implementation Plan
+> # Implementation Plan
 
-# Testing Plan
+> # Testing Plan
