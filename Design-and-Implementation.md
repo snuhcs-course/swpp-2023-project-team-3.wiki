@@ -11,7 +11,7 @@
 > # Implementation Details
 ## Frontend Details
 ## Backend Details
-## ML/DL model Details
+## ML model Details
 #### 1. FashionClip Model
 #### 2. GPT Model 
 
