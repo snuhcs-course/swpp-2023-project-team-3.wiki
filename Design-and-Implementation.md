@@ -66,6 +66,8 @@ Rectangle stands for an entity set, diamond stands for ML/DL Models which are ne
 
 > # Implementation Details
 ## Frontend Details
+Here are the relations and variables of the frontend components (classes). We represent inheritance, composition using UML notations. Normal arrows show the transition of views. 
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/frontEndClassDiagram.jpg?raw=true)
 ## Backend Details
 | APIs | get | post | put | delete |
 | --- | --- | --- | --- | --- |
