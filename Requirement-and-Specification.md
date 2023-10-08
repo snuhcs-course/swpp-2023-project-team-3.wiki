@@ -1,12 +1,77 @@
-# Document Revision History
+# 1. Document Revision History
 #### 2023.10.08 ver 0.00
 
-# Project Abstract
+# 2. Project Abstract
+- Online shopping provides users with the comfort of browsing/searching through numerous items of different styles and categories without having the need to use time or effort to move around a physical store. However, a new problem has emerged as it is up to the user to formulate queries that will help them to lead to their desired product (Hirsch et al). Since traditional search engines provide filtering based on tags and text, the user may find difficulty formulating what to search to get the product they are visualizing. Previous research realizes this problem, and has given solutions such as natural language search by conversation. Guo et al (Dialog-based Interactive Image Retreival) proposed conversational search for fashion items, since conversational search can provide users with feedback, and the user can formulate queries using comparitivies such as “longer” or “a deeper blue”. Also, online shopping commerce sites such as FarFetch support natural language queries such “white blouse”, without having to check filter buttons. However,
+- We propose “Try-tri”, a fashion search application, where one can search for FarFetch items using both abstract natural language and conversational bots. By connecting a fine-tuned GPT model to the FashionCLIP model, our system can take both detailed queries and abstract queries such as “summer style” or “balletcore”. The user can choose between traditional grid search and conversational search, depending on whether they are prioritizing efficiency or variety. This app addresses the limitations of current fashion search engines by providing a bridge between natural language queries and abstract concepts, making it easier for users to find the perfect items. Moreover, for users who are uncertain about search terms, a chatbot-driven search engine allows them to iteratively refine their queries until they are satisfied. This app is designed to cater to a diverse user base, but mainly targets user who are fashion enthusiasts, who are willing to look search for unique fashion items, but have an imperfect knowledge of fashion terminology.
 
-# Customer
+# 3. Customer
+The primary target user for the "Try-tri" fashion search app consists of users who are passionate about fashion but have limited familiarity with fashion terminology and are seeking to discover unique fashion items.
 
-# Competitive Landscape
+# 4. Competitive Landscape
+| Feature/Characteristic | Farfetch  | Lykdat  | Naver Shopping App | Our App |
+| --- | --- | --- | --- | --- |
+| Fashion Product Search by Natural Language | O | O | O | O |
+| Fashion Product Search with Image | X | O | O | O |
+| Query Preprocessing and Image Interaction | X | X | X | O |
+| Chatbot Search Engine | X | X | X | O |
+| Authentication through Social Media Accounts | X | X | X | O |
 
-# User Stories
+# 5. Functional Requirements
 
-# User Interface Requirement
+> **5.1 USER STORY**
+> 
+| User Story | User Story Description | Acceptance Criteria |
+| --- | --- | --- |
+| User Story 1: Searching for Specific Fashion Items | As a registered user (Fashion Enthusiast), I want to search for specific fashion items using natural language queries so that I can easily find the items I'm looking for. | - Given I am on the app's homepage, when I enter a search query like "red summer dress" and submit it, then I should see a list of search results matching my query. |
+| User Story 2: Conversational Fashion Inspiration | As a registered user (Fashion Enthusiast), I want to engage in a conversation with a chatbot to receive fashion inspiration and discover new styles and outfits. | - Given I select the conversational search option, when I provide information like "I need a formal outfit for a party" in the chat with the bot, then the bot should respond with fashion suggestions for a formal party outfit. |
+| User Story 3: Refining Search with Chatbot Assistance | As a registered user (Fashion Enthusiast), I want to refine my fashion search with the help of the chatbot and find the perfect fashion item based on my preferences. | - Given I am in a chat conversation with the bot, when I provide feedback like "I prefer something in pastel colors," and the bot responds with new suggestions, then I should see fashion items in pastel colors in the updated suggestions. |
+| User Story 4: User Assistance in Case of No Search Results | As a registered user (Fashion Enthusiast), I want the app to provide me with alternative search terms if no search results are found, so that I can still find relevant fashion items. | - Given I enter a search query that yields no results, when I submit the query, then the app should display a message suggesting alternative search terms based on my original query. |
+
+> **5.2 USE CASES**
+> 
+
+**5.2.1 Use Case 1: Searching for a Specific Fashion Item**
+
+| Component | Description |
+| --- | --- |
+| Goal | Allow users to search for a specific fashion item. |
+| Actor | Registered Users (Fashion Enthusiasts) |
+| Pre-conditions | User is logged in and the app is open. |
+| Main Scenario | 1. User enters a search query (e.g., "white blouse"). |
+|  | 2. The system processes the query. |
+|  | 3. The system displays search results matching the query. |
+|  | 4. User can browse through the search results. |
+|  | 5. User can view details of an item and make a purchase. |
+| Extensions | - If no matching results are found, the system informs the user and suggests alternative search terms. |
+|  | - If there is a technical issue, the system displays an error message and allows the user to retry the search. |
+
+**5.2.2 Use Case 2: Conversational Search for Fashion Inspiration**
+
+| Component | Description |
+| --- | --- |
+| Goal | Enable users to have a conversation with a chatbot to discover fashion inspiration. |
+| Actor | Registered Users (Fashion Enthusiasts) |
+| Pre-conditions | User is logged in and the app is open. |
+| Main Scenario | 1. User selects the conversational search option. |
+|  | 2. The chatbot asks the user for fashion preferences. |
+|  | 3. User provides information, such as style, occasion, or mood (e.g., "I want a casual summer outfit"). |
+|  | 4. The chatbot generates fashion suggestions based on user input. |
+|  | 5. User can explore and save the suggested fashion items. |
+| Extensions | - If the chatbot cannot understand the user's input, it asks for clarification. |
+|  | - If the user is not satisfied with the suggestions, they can refine their preferences in the conversation. |
+
+# 6. Non-functional Requirements
+| Requirement | Description |
+| --- | --- |
+| Response Time | All search and conversation functions should provide near real-time responses to the users. For example, displaying search results and responding to chat messages should occur within a few seconds. |
+| Scalability | The app should be able to handle requests from multiple users simultaneously. For instance, it should provide a seamless experience even when over 1,000 users are using the app concurrently. This requires scalable server and network infrastructure to be in place. |
+| Security | User data, especially personal information, payment details, and search history, must be securely protected. To achieve this, the following security measures are necessary: Data Encryption: User data should be encrypted during storage and transmission. Access Control: Access to data should be restricted, and it should not be disclosed to third parties without user consent. Vulnerability Assessment: Regular security vulnerability assessments should be conducted to protect the system. Authentication and Authorization: Implement user authentication and authorization systems to control access to user data. Security Updates: Security patches and updates should be applied promptly to ensure the app's security. |
+
+# 7. User Interface
+> **7.1 Workflow**
+>
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/viewFlow.png?raw=true)
+
+> **7.2 VIEW**
+>
