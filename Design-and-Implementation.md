@@ -127,6 +127,19 @@ print(openai(prompt))
 ```bash
 Pastel crop tops, wide-pants
 ```
+#### 3. ML Dataset
+We use data crawled from [FarFetch](farfetch.com) as the dataset. They are displayed as shoppable items in our shopping catalogue, and in turn used at inference time with FashionCLIP as well.
+
+The dataset consists of a diverse range of fashion items for both men and women, ranging from skirts, jackets, denims to trousers.
+
+For example, one skirt item from our dataset is as such:
+
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/farfetch-skirt.jpg?raw=true" width="20%">
+
+The corresponding row in file dresses_description.csv is:
+| id       | shortDescription           | description                                                                                                                                                                             | categories                                | gender | imageUrl                                                                                                                                                       | brandName            | seasonCode | materials           | colors                       |
+| -------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | ---------- | ------------------- | ---------------------------- |
+| 20843282 | Genie abstract-print dress | Genie abstract-print dress from Margherita Maccapani featuring black/multicolour, stretch-design, abstract pattern print, high neck, extra-long sleeves, straight hem and thigh-length. | Women, Clothing, Dresses, Evening Dresses | Woman  | [https://cdn-images.farfetch-contents.com/20/84/32/82/20843282_50723117_54.jpg](https://cdn-images.farfetch-contents.com/20/84/32/82/20843282_50723117_54.jpg) | Margherita MACCAPANI | AW23       | Elastane, Polyamide | Black, Blue, S9F1 MULTICOLOR |
 
 > # Implementation Plan
 
