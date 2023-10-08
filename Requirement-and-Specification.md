@@ -5,8 +5,16 @@
 - Online shopping provides users with the comfort of browsing/searching through numerous items of different styles and categories without having the need to use time or effort to move around a physical store. However, a new problem has emerged as it is up to the user to formulate queries that will help them to lead to their desired product (Hirsch et al). Since traditional search engines provide filtering based on tags and text, the user may find difficulty formulating what to search to get the product they are visualizing. Previous research realizes this problem, and has given solutions such as natural language search by conversation. Guo et al (Dialog-based Interactive Image Retreival) proposed conversational search for fashion items, since conversational search can provide users with feedback, and the user can formulate queries using comparitivies such as “longer” or “a deeper blue”. Also, online shopping commerce sites such as FarFetch support natural language queries such “white blouse”, without having to check filter buttons. However,
 - We propose “Try-tri”, a fashion search application, where one can search for FarFetch items using both abstract natural language and conversational bots. By connecting a fine-tuned GPT model to the FashionCLIP model, our system can take both detailed queries and abstract queries such as “summer style” or “balletcore”. The user can choose between traditional grid search and conversational search, depending on whether they are prioritizing efficiency or variety. This app addresses the limitations of current fashion search engines by providing a bridge between natural language queries and abstract concepts, making it easier for users to find the perfect items. Moreover, for users who are uncertain about search terms, a chatbot-driven search engine allows them to iteratively refine their queries until they are satisfied. This app is designed to cater to a diverse user base, but mainly targets user who are fashion enthusiasts, who are willing to look search for unique fashion items, but have an imperfect knowledge of fashion terminology.
 
+### 참고문헌
+1. Guo, Xiaoxiao et al. “Dialog-based Interactive Image Retrieval.” Neural Information Processing Systems (2018).
+2. Hirsch, Sharon et al. “Query Reformulation in E-Commerce Search.” Proceedings of the 43rd International ACM SIGIR Conference on Research and Development in Information Retrieval (2020): n. pag.
+
+<br/>
+
 # 3. Customer
 The primary target user for the "Try-tri" fashion search app consists of users who are passionate about fashion but have limited familiarity with fashion terminology and are seeking to discover unique fashion items.
+
+<br/>
 
 # 4. Competitive Landscape
 | Feature/Characteristic | Farfetch  | Lykdat  | Naver Shopping App | Our App |
@@ -16,6 +24,8 @@ The primary target user for the "Try-tri" fashion search app consists of users w
 | Query Preprocessing and Image Interaction | X | X | X | O |
 | Chatbot Search Engine | X | X | X | O |
 | Authentication through Social Media Accounts | X | X | X | O |
+
+<br/>
 
 # 5. Functional Requirements
 
@@ -61,12 +71,16 @@ The primary target user for the "Try-tri" fashion search app consists of users w
 | Extensions | - If the chatbot cannot understand the user's input, it asks for clarification. |
 |  | - If the user is not satisfied with the suggestions, they can refine their preferences in the conversation. |
 
+<br/>
+
 # 6. Non-functional Requirements
 | Requirement | Description |
 | --- | --- |
 | Response Time | All search and conversation functions should provide near real-time responses to the users. For example, displaying search results and responding to chat messages should occur within a few seconds. |
 | Scalability | The app should be able to handle requests from multiple users simultaneously. For instance, it should provide a seamless experience even when over 1,000 users are using the app concurrently. This requires scalable server and network infrastructure to be in place. |
 | Security | User data, especially personal information, payment details, and search history, must be securely protected. To achieve this, the following security measures are necessary: Data Encryption: User data should be encrypted during storage and transmission. Access Control: Access to data should be restricted, and it should not be disclosed to third parties without user consent. Vulnerability Assessment: Regular security vulnerability assessments should be conducted to protect the system. Authentication and Authorization: Implement user authentication and authorization systems to control access to user data. Security Updates: Security patches and updates should be applied promptly to ensure the app's security. |
+
+<br/>
 
 # 7. User Interface
 > **7.1 Workflow**
@@ -75,3 +89,41 @@ The primary target user for the "Try-tri" fashion search app consists of users w
 
 > **7.2 VIEW**
 >
+
+<div style='display : flex; justidy-content : center; align-item : center;'>
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/view_launch.png?raw=true" width="30%" style="margin-right : 5%">
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/view_home.png?raw=true" width="30%" style="margin-right : 5%">
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/view_chatbot%20search.png?raw=true" width="30%">
+</div>
+
+
+### 7.2.1 Initialize
+- Starting page
+### 7.2.2 Login
+- The starting screen where users can log in to the app or create an account.
+- Social login is alse available.
+### 7.2.3 Home Tab
+- Showcasing the latest fashion trends, suggestions, and popular items.
+-  users can choose one of the following searching options(Conversational Search / Grid Search)
+### 7.2.4 Grid Search Page
+- This page serves as the central hub for users to search for fashion products and create new queries.
+
+- Users can perform the following steps:<br/>
+1. **Query Input:** Users can input search terms or filters into the search bar.
+2. **GPT-Powered Enhancement:** As users input their queries, the GPT model can analyze the input and suggest improved search queries. These enhanced queries help users find the desired products more accurately.
+3. **Display Search Results:** Based on the entered or enhanced query, search results are displayed below in a grid format. Each search result includes product images, descriptions, and prices, allowing users to select the items they desire.
+
+### 7.2.5 My Page Tab
+- Show user email, nickname.
+- Show a button where user can turn on/off gpt guidance.
+
+### 7.2.6 Sign Up Page
+- Input : email, id, nickname, password, gender, age
+### 7.2.7 Chat Search Page
+- A page where users can interact with a chatbot in a conversational manner to get fashion ideas or refine search results.
+- The chatbot accepts search queries in natural language and provides responses.
+### 7.2.8 Item Page
+- A page where users can view detailed information about specific fashion items. Users can check product images, descriptions, prices.
+- When they click the purchase button, they are directed to other available purchase sites.
+### 7.2.10 Search history tab
+- A page where users can view their previous search history. Users can review past search queries and conduct searches again.
