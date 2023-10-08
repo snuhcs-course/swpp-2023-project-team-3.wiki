@@ -69,7 +69,6 @@ Rectangle stands for an entity set, diamond stands for ML/DL Models which are ne
 Here are the relations and variables of the frontend components (classes). We represent inheritance, composition using UML notations. Normal arrows show the transition of views. 
 ![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/frontEndClassDiagram.jpg?raw=true)
 ## Backend Details
-<<<<<<< HEAD
 | APIs | get | post | put | delete |
 | --- | --- | --- | --- | --- |
 | api/user/sign_up | X | Create new user | X | X |
@@ -83,12 +82,51 @@ Here are the relations and variables of the frontend components (classes). We re
 | api/search/chatbot/ | Get Items and gpt answer | X | X | X |
 | api/history/ | Get search history | X | X | X |
 | api/history/detail | Get chatroom or search catalog | X | X | Delete chatroom or search catalog |
+
 ## ML/DL model Details
-=======
-## ML model Details
->>>>>>> ada-flo/MLModelDetails
-#### 1. FashionClip Model
-#### 2. GPT Model 
+#### 1. Search Engine
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/searchEngine.png?raw=true)
+
+The user can search with abstract everyday natural language, be it 'back to school look' or 'Y2K style'. Then behind the scene, GPT converts this into directly queriable keywords that are more technically fashion-oriented and totally unambiguous, such as 'black velvet' and 'patterned wide-leg jeans'. The converted fashion terms are fed into OpenSearch, which computes their embedding and retrieves the most relevant clothing items in the database, based on the text-image aligned embedding space pre-computed by our FashionCLIP model.
+#### 2. Chatbot Search 
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/chatbot.png?raw=true)
+
+To enhance user experience, Triot offers chatbot search as well. Users can switch between search bar mode and chatbot mode with the toggle button located in the home. Some of the key differences between using a chatbot and a search bar is that the former enables conversational search. That is, the previous query inputs are stored in 'memory' and users can gradually direct their conversation to get more accurate search inputs.
+
+In response to their query input, users will get provided relevant clothing items and their corresponding links in our app.
+
+Additionally, we make use of LangChain to manage prompting and set context for GPT. 
+
+```python
+from langchain.llms import OpenAI
+
+openai = OpenAI(
+    model_name = "text-davinci-003"
+    openai_api_key = "YOUR_KEY"
+)
+
+prompt = """ Answer to user's input queries based on the context below.
+
+Context: You are a kind chatbot designed to faciliate users to search for clothing styles that they want. They will ask you to give them a list of clothing items in our app based on their preferences. Your job is to translate their fashion preferences expressed in abstract everyday language into unambiguous and technical fashion keywords. 
+
+Here are some examples:
+
+User: I want back-to-school clothes for the new semester. What should I wear?
+
+Chatbot: (Send the list [Black velvet skirts, knee-high stockings, leather shoes, beige cotton wide pants] to the system)
+System: (Retrieves image and shopping links for the above fashion items)
+
+Chatbot: Sure, I think black velvet skirts, knee-high stockings, leather shoes and beige cotton wide pants would be a great idea! Here are the images and their corresponding shopping links.
+
+User: What should I wear for my university festival tomorrow?
+AI: 
+"""
+
+print(openai(prompt))
+```
+```bash
+Pastel crop tops, wide-pants
+```
 
 > # Implementation Plan
 
