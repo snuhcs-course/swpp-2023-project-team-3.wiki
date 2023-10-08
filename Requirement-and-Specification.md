@@ -83,12 +83,11 @@ The primary target user for the "Try-tri" fashion search app consists of users w
 <br/>
 
 # 7. User Interface
-> **7.1 Workflow**
->
+### **7.1 Workflow**
+
 ![image](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/viewFlow_crop.png?raw=true)
 
-> **7.2 VIEW**
->
+### **7.2 VIEW**
 
 <div style='display : flex; justidy-content : center; align-item : center;'>
 <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/view_launch.png?raw=true" width="30%" style="margin-right : 5%">
