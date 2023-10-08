@@ -11,6 +11,52 @@ Our backend is hosted on AWS and is divided into three main components
 
 ## MVVM
 ### View Details
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/viewFlow_crop.png?raw=true)
+1. Home Tab
+    * Allows the user to type a natural language query into the search bar. 
+    * There are two search modes: 'grid search mode', 'chat search mode'.
+    * The user can toggle the top button to choose which mode he/she wishes to continue the search in. 
+    * If the user navigates from a previous search session to the home tab using the bottom tab bar, a new search session will start. 
+
+2. Grid Search Page (search/catalog)
+    * Assists the search process by showing the resulting items in grid format. 
+    * A fine-tuned gpt model will reformulate and refine the user query into more fashion keyword inclusive query.
+    * The user can see the refined gpt query, and click a button to remove it. 
+    * The user can see the item image, brand, title and price. 
+    * The user can also see a similarity score scale called 'Fitness', which shows how similar the item is to the search query. 
+    * By clicking on the individual item, the user can navigate to the specific item page. 
+
+3. Chat Search Page (search/chatbot)
+    * If the user wants to do a more time-efficient and concise search, and give feedback to the reformulation of the query, the chat search page assists the user. 
+    * The user can send messages containing their query to the fine-tuned gpt chatbot. 
+    * The chatbot will refine the query, and give the top 3 to 5 most related items. 
+    * If the user wants to refine the query in a different direction, he/she can give feedback. 
+
+4. Search History Tab (/history, /history/detail)
+    * The user can see previous sessions, and open a new search session. 
+    * By clicking on the 'resume session' button on the search session cell, the user can restart the search, where the app will navigate to a search tab, depending on whether the type was chat or grid.
+    * The user can also get the first search query, and the top 3-5 items from the last query, to understand what the search session was about.
+    * When clicking on the item cell, the user will be navigated to the individual item page. 
+
+5. Item Page (item/item_info, item/item_search/log)
+    * When the user clicks on the item cell from a chat or grid search view, the user will be navigated to the individual item page. 
+    * The user will be able to see multiple images, with detailed item information. 
+    * The user item information includes item name, brand, price, and a natural language text description. 
+    * The user will also be able to see other user's queries used when navigating to the specific item. 
+
+4. My Page Tab (user/user_info, user/signout)
+    * This page shows the user email, nickname. 
+    * The user can also change passwords, and turn on/off the gpt query guidance used in the grid search page.
+    * The user can logout and delete their account. 
+
+5. Login Page (user/signin)
+    * The user can login using id and password. 
+    * The user can also navigate to the sign up page. 
+
+6. Sign Up Page (user/sign_up, user/signup_dupcheck)
+    * The user can sign up using email, id, nickname, password, gender, and age. 
+    * We take user gender as to help the search session.
+    
 ### Model Details
 Here is Entity-Relationship diagram for model design.
 
