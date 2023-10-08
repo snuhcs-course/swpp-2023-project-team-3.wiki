@@ -17,13 +17,13 @@ The primary target user for the "Try-tri" fashion search app consists of users w
 <br/>
 
 # 4. Competitive Landscape
-| Feature/Characteristic | Farfetch  | Lykdat  | Naver Shopping App | Our App |
-| --- | --- | --- | --- | --- |
-| Fashion Product Search by Natural Language | O | O | O | O |
-| Fashion Product Search with Image | X | O | O | O |
-| Query Preprocessing and Image Interaction | X | X | X | O |
-| Chatbot Search Engine | X | X | X | O |
-| Authentication through Social Media Accounts | X | X | X | O |
+| Feature/Characteristic | [Farfetch](https://www.farfetch.com/kr/shopping/women/items.aspx)  | [Lykdat](https://lykdat.com/) | Our App |
+| --- | --- | --- | --- |
+| Fashion Product Search by Natural Language | O | O | O |
+| Query Preprocessing | X | X | O |
+| Chatbot Search Engine | X | X | O |
+
+There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfiger-how-major-fashion-retailers-experiment-with-chatbots/) of where individual brands support chatbot search through Facebook messenger, though they are not an application. 
 
 <br/>
 
