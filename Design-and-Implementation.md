@@ -69,6 +69,7 @@ Rectangle stands for an entity set, diamond stands for ML/DL Models which are ne
 Here are the relations and variables of the frontend components (classes). We represent inheritance, composition using UML notations. Normal arrows show the transition of views. 
 ![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/frontEndClassDiagram.jpg?raw=true)
 ## Backend Details
+<<<<<<< HEAD
 | APIs | get | post | put | delete |
 | --- | --- | --- | --- | --- |
 | api/user/sign_up | X | Create new user | X | X |
@@ -83,6 +84,9 @@ Here are the relations and variables of the frontend components (classes). We re
 | api/history/ | Get search history | X | X | X |
 | api/history/detail | Get chatroom or search catalog | X | X | Delete chatroom or search catalog |
 ## ML/DL model Details
+=======
+## ML model Details
+>>>>>>> ada-flo/MLModelDetails
 #### 1. FashionClip Model
 #### 2. GPT Model 
 
