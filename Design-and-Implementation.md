@@ -11,7 +11,7 @@ Our backend is hosted on AWS and is divided into three main components
 
 ## MVVM
 ### View Details
-![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/viewFlow_crop.png?raw=true)
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/viewFlow_crop.jpg?raw=true)
 1. Home Tab
     * Allows the user to type a natural language query into the search bar. 
     * There are two search modes: 'grid search mode', 'chat search mode'.
