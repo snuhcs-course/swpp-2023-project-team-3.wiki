@@ -29,8 +29,8 @@ The primary target user for the "Try-tri" fashion search app consists of users w
 
 # 5. Functional Requirements
 
-> **5.1 USER STORY**
-> 
+## 5.1 USER STORY
+
 | User Story | User Story Description | Acceptance Criteria |
 | --- | --- | --- |
 | User Story 1: Searching for Specific Fashion Items | As a registered user (Fashion Enthusiast), I want to search for specific fashion items using natural language queries so that I can easily find the items I'm looking for. | - Given I am on the app's homepage, when I enter a search query like "red summer dress" and submit it, then I should see a list of search results matching my query. |
@@ -38,8 +38,8 @@ The primary target user for the "Try-tri" fashion search app consists of users w
 | User Story 3: Refining Search with Chatbot Assistance | As a registered user (Fashion Enthusiast), I want to refine my fashion search with the help of the chatbot and find the perfect fashion item based on my preferences. | - Given I am in a chat conversation with the bot, when I provide feedback like "I prefer something in pastel colors," and the bot responds with new suggestions, then I should see fashion items in pastel colors in the updated suggestions. |
 | User Story 4: User Assistance in Case of No Search Results | As a registered user (Fashion Enthusiast), I want the app to provide me with alternative search terms if no search results are found, so that I can still find relevant fashion items. | - Given I enter a search query that yields no results, when I submit the query, then the app should display a message suggesting alternative search terms based on my original query. |
 
-> **5.2 USE CASES**
-> 
+## 5.2 USE CASES
+
 
 **5.2.1 Use Case 1: Searching for a Specific Fashion Item**
 
@@ -83,11 +83,11 @@ The primary target user for the "Try-tri" fashion search app consists of users w
 <br/>
 
 # 7. User Interface
-### **7.1 Workflow**
+## **7.1 Workflow**
 
 ![image](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/viewFlow_crop.png?raw=true)
 
-### **7.2 VIEW**
+## **7.2 VIEW**
 
 <div style='display : flex; justidy-content : center; align-item : center;'>
 <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/view_launch.png?raw=true" width="30%" style="margin-right : 5%">
