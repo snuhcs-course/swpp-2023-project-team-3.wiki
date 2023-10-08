@@ -33,10 +33,9 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 
 | User Story | User Story Description | Acceptance Criteria |
 | --- | --- | --- |
-| User Story 1: Searching for Specific Fashion Items | As a registered user (Fashion Enthusiast), I want to search for specific fashion items using natural language queries so that I can easily find the items I'm looking for. | - Given I am on the app's homepage, when I enter a search query like "red summer dress" and submit it, then I should see a list of search results matching my query. |
-| User Story 2: Conversational Fashion Inspiration | As a registered user (Fashion Enthusiast), I want to engage in a conversation with a chatbot to receive fashion inspiration and discover new styles and outfits. | - Given I select the conversational search option, when I provide information like "I need a formal outfit for a party" in the chat with the bot, then the bot should respond with fashion suggestions for a formal party outfit. |
-| User Story 3: Refining Search with Chatbot Assistance | As a registered user (Fashion Enthusiast), I want to refine my fashion search with the help of the chatbot and find the perfect fashion item based on my preferences. | - Given I am in a chat conversation with the bot, when I provide feedback like "I prefer something in pastel colors," and the bot responds with new suggestions, then I should see fashion items in pastel colors in the updated suggestions. |
-| User Story 4: User Assistance in Case of No Search Results | As a registered user (Fashion Enthusiast), I want the app to provide me with alternative search terms if no search results are found, so that I can still find relevant fashion items. | - Given I enter a search query that yields no results, when I submit the query, then the app should display a message suggesting alternative search terms based on my original query. |
+| User Story 1: Searching for Specific Fashion Items | As a registered user (Fashion Enthusiast), I want to search for specific fashion items using natural language queries, since I do not have a complete understanding of fashion terminology. | - Given I am on the app's homepage, when I enter a search query like "red summer dress" or a more abstract query like "vintage style" and submit it, then I should see a list of search results matching my query. |
+| User Story 2: Conversational Fashion Inspiration | As a registered user (Fashion Enthusiast), I want a convenient way of searching for fashion items using a chatbot. Also, using the chatbot, I want to be able to refine my query by getting help from the chatbot agent. | - Given I select the conversational search option, when I provide information like "I need a formal outfit for a party" in the chat with the bot, then the bot should respond with fashion suggestions for a formal party outfit. |
+| User Story 3: User Assistance in Query Formulation | As a registered user (Fashion Enthusiast), I want the app to provide me with alternative search terms and refined queries, so that I can find more accurate fashion items. | - When I submit the query, then the app should display a message suggesting alternative search terms based on my original query. |
 
 ## 5.2 USE CASES
 
@@ -56,7 +55,7 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 | Extensions | - If no matching results are found, the system informs the user and suggests alternative search terms. |
 |  | - If there is a technical issue, the system displays an error message and allows the user to retry the search. |
 
-**5.2.2 Use Case 2: Conversational Search for Fashion Inspiration**
+**5.2.2 Use Case 2: Conversational Search**
 
 | Component | Description |
 | --- | --- |
@@ -74,11 +73,6 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 <br/>
 
 # 6. Non-functional Requirements
-| Requirement | Description |
-| --- | --- |
-| Response Time | All search and conversation functions should provide near real-time responses to the users. For example, displaying search results and responding to chat messages should occur within a few seconds. |
-| Scalability | The app should be able to handle requests from multiple users simultaneously. For instance, it should provide a seamless experience even when over 1,000 users are using the app concurrently. This requires scalable server and network infrastructure to be in place. |
-| Security | User data, especially personal information, payment details, and search history, must be securely protected. To achieve this, the following security measures are necessary: Data Encryption: User data should be encrypted during storage and transmission. Access Control: Access to data should be restricted, and it should not be disclosed to third parties without user consent. Vulnerability Assessment: Regular security vulnerability assessments should be conducted to protect the system. Authentication and Authorization: Implement user authentication and authorization systems to control access to user data. Security Updates: Security patches and updates should be applied promptly to ensure the app's security. |
 
 <br/>
 
