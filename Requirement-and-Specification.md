@@ -85,7 +85,7 @@ The primary target user for the "Try-tri" fashion search app consists of users w
 # 7. User Interface
 > **7.1 Workflow**
 >
-![image](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/viewFlow.png?raw=true)
+![image](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/viewFlow_crop.png?raw=true)
 
 > **7.2 VIEW**
 >
