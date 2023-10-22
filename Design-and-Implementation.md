@@ -60,9 +60,9 @@ Our backend is hosted on AWS and is divided into three main components
 ### Model Details
 Here is Entity-Relationship diagram for model design.
 
-![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/dbschema.png?raw=true)
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/dbschema.jpg?raw=true)
 
-Rectangle stands for an entity set, diamond stands for ML/DL Models which are needed to get item list result of user's query. PK stands for primary key, and FK stands for foreign key. Underlined attributes in entity sets are the primary key. There is a line connecting each entity, whether it is one-to-one or one-to-many relationship.
+Rectangle stands for an entity set, PK stands for primary key, and FK stands for foreign key. Underlined attributes in entity sets are the primary key. There is a line connecting each entity, whether it is one-to-one or one-to-many relationship.
 
 > # Implementation Details
 ## Frontend Details
