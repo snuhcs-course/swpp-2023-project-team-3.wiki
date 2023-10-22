@@ -68,20 +68,241 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 ## Frontend Details
 Here are the relations and variables of the frontend components (classes). We represent inheritance, composition using UML notations. Normal arrows show the transition of views. 
 ![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/frontEndClassDiagram.jpg?raw=true)
+
 ## Backend Details
 | APIs | get | post | put | delete |
 | --- | --- | --- | --- | --- |
-| api/user/sign_up | X | Create new user | X | X |
-| api/user/signup_dupcheck/ | X | Check if username and nickname exists | X | X |
-| api/user/signin/ | X | Login | X | X |
-| api/user/signout/ | Log out | X | X | X |
+| api/user/register | X | Create new user / Check if username and email etc exists | X | X |
+| api/user/login/ | X | Login | X | X |
+| api/user/logout/ | X | Log out | X | X |
+| api/user/token-check | Check if Token is available | X | X | X|
 | api/user/user_info | Get User info | X | Edit User info | X |
 | api/item/item_info | Get Item info | X | X | X |
-| api/item/item_search_log | Get Item Search Keyword Log | X | X | X |
 | api/search/catalog/ | Get Items | X | X | X |
 | api/search/chatbot/ | Get Items and gpt answer | X | X | X |
 | api/history/ | Get search history | X | X | X |
 | api/history/detail | Get chatroom or search catalog | X | X | Delete chatroom or search catalog |
+
+1\. user 
+
+1-1\. register
+- Endpoint : /user/register
+- Request (`POST`)
+    ```json
+    {
+        "username": string,
+        "email": string,
+        "password": string,
+        "nickname": string,
+        "gender": "M" | "F",
+        "age": number
+    }
+    ```
+- Response
+    - Status : `200 ok`
+        ```json
+        {
+            "id": number,
+            "username": string,
+            "email": string,
+            "nickname": string,
+            "gender": "M" | "F",
+            "age": number
+        }
+        ```
+    - Status : `400 Bad Request`
+    
+1-2\. login
+- Endpoint : /user/login
+- Request (`POST`)
+    ```json
+    {
+   	    "username": string,
+	    "password" : string
+    }
+    ```
+- Response
+    - Status : `200 ok`
+        ```json
+        {
+            "id": number,
+            "username": string,
+            "email": string,
+            "nickname": string,
+            "gender": "M" | "F",
+            "age": number,
+            "token": string
+        }
+        ```
+
+1-3\. logout
+- Endpoint : /user/logout
+- Request (`POST`)
+    ```json
+       header {
+            Authorization : "Token YOUR_TOKEN_GOES_HERE"
+        }
+    ```
+- Response
+    - Status : `200 ok`
+        ```json
+        {
+            "message": "Successfully logged out."
+        }
+        ```
+
+1-4\. token check
+- Endpoint : /user/token-check/`YOUR_TOKEN_GOES_HERE`
+- Request (`GET`)
+- Response
+    - Status : `200 ok`
+        ```json
+        {
+            "id": number,
+            "username": string,
+            "email": string,
+            "nickname": string,
+            "gender": "M" | "F",
+            "age": number
+        }
+        ```
+
+1-5\. user info
+- Endpoint : /user/user_info/`<str:pk>`
+- Request (`GET`)
+- Response
+    - Status : `200 ok`
+        ```json
+        {
+            "id": number,
+            "username": string,
+            "email": string,
+            "nickname": string,
+            "gender": "M" | "F",
+            "age": number
+        }
+        ```
+
+2\. item
+
+2-1\. item_info
+- Endpoint: /item/item_info/\<item id\>
+- Request (`GET`)
+- Response
+  - Status : `200 ok`
+        ```json
+        {
+            "id": 20929207,
+            "chat_query_history": [],
+            "search_query_istory": [],
+            "name": string,
+            "description": string,
+            "price": decimal string,
+            "image_url": [url],
+            "order_url": url,
+            "gender": "F" | "M",
+            "material": [string],
+            "color": [string],
+            "brand": {
+                "id": number,
+                "name": string
+            },
+            "category": [
+                {
+                    "id": number,
+                    "name": string,
+                    "parent": {
+                        "id": number,
+                        "name": string,
+                        "parent": {
+                            "id": number,
+                            "name": string,
+                            "parent": null
+                        }
+                    }
+                }
+            ]
+        }
+        ```
+  - Status : `404 Not Found`
+        ```json
+        {
+            "detail": "Not found."
+        }
+        ```
+
+3\. history
+
+3-1\. chat
+- Endpoint: /history/chat/\<chatroom id\>
+- Request: `GET`
+- Response
+  - Status : `200 OK`
+        ```json
+        {
+        "id": number,
+        "user": number,
+        "first_query": string,
+        "is_deleted": boolean,
+        "timestamp": date,
+        "user_chat": [
+            {
+                "id": number,
+                "gpt_chat": [
+                    {
+                        "id": number,
+                        "answer": string,
+                        "is_deleted": boolean,
+                        "timestamp": date,
+                        "user_chat": number
+                    }
+                ],
+                "query": string,
+                "is_deleted": boolean,
+                "timestamp": date,
+                "log": string,
+                "items": [ number ]
+            }
+        ],
+        }
+        ```
+  - Status : `404 Not Found`
+        ```json
+        {
+            "detail": "Not found."
+        }
+        ```
+
+3-2\. query history
+- Endpoint: /history/detail/\<user id\>
+- Request: `GET`
+- Response
+  - Status : `200 OK`
+        ```json
+        [
+        {
+            "id": number,
+            "query": string,
+            "is_deleted": boolean,
+            "timestamp": date,
+            "user": number,
+            "items": [ number ]
+        },
+        {
+            "id": number,
+            "first_query": string,
+            "is_deleted": boolean,
+            "timestamp": date,
+            "user": number
+        }
+        ]
+        ```
+  - Status : `404 Not Found`
+        ```json
+        {
+            "detail": "Not found."
+        }
+        ```
 
 ## ML/DL model Details
 #### 1. Search Engine
