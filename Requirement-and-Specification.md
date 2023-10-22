@@ -1,5 +1,8 @@
 # 1. Document Revision History
-#### 2023.10.08 ver 0.00
+| Date | Version | Details
+|--|--|--|
+| 2023.10.08 | ver 1.0 | inital document |
+| 2023.10.22 | ver 1.1 | add user story and non-functional requirements |
 
 # 2. Project Abstract
 Online shopping provides users with the convenience of browsing and searching through numerous items of various styles and categories without the need to invest time and effort in physically moving around a physical store. However, a new challenge has emerged, as it falls upon the user to formulate queries that lead them to their desired product (Hirsch et al). Traditional search engines primarily rely on tags and text-based filtering, which can make it difficult for users to express their product preferences effectively. Recognizing this issue, previous research has proposed solutions such as natural language search through conversation. Guo et al introduced conversational search for fashion items, as it enables users to receive feedback and formulate queries using comparatives like "longer" or "a deeper blue." Additionally, certain online shopping commerce sites, like FarFetch, support natural language queries such as "white blouse" without the need to toggle filter buttons.  
@@ -78,6 +81,10 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 <br/>
 
 # 6. Non-functional Requirements
+| Non-functional Requirement | Details |
+|:--------:| :-------------|
+| 1. Toggle Filtering | Although many current online shops provide filtering by using buttons or toggle bars, this is not the main goal of our app. Our system goal is to help users by filtering using natural queries and GPT refinement, so these features will not be supported. |
+| 2. In-app Purchase | Our system is close to a search engine more than a store. We help users to refine their queries and make decisions rather than the actual process of buying. Instead, when the user clicks on a link, they will be led to an online store. |
 
 <br/>
 
