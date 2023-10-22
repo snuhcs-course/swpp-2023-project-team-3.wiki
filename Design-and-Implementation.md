@@ -190,41 +190,43 @@ Here are the relations and variables of the frontend components (classes). We re
 - Request (`GET`)
 - Response
   - Status : `200 ok`
+
         ```json
         {
-            "id": 20929207,
-            "chat_query_history": [],
-            "search_query_istory": [],
+            "id": number,
+            "chat_query_history": List,
+            "search_query_istory": List,
             "name": string,
             "description": string,
             "price": decimal string,
-            "image_url": [url],
+            "image_url": List(url),
             "order_url": url,
             "gender": "F" | "M",
-            "material": [string],
-            "color": [string],
+            "material": List(string),
+            "color": List(string),
             "brand": {
                 "id": number,
                 "name": string
             },
-            "category": [
-                {
-                    "id": number,
-                    "name": string,
-                    "parent": {
+            "category": List(
+                    {
                         "id": number,
                         "name": string,
                         "parent": {
                             "id": number,
                             "name": string,
-                            "parent": null
+                            "parent": {
+                                "id": number,
+                                "name": string,
+                                "parent": null
+                            }
                         }
                     }
-                }
-            ]
+                )
         }
         ```
   - Status : `404 Not Found`
+
         ```json
         {
             "detail": "Not found."
@@ -238,35 +240,38 @@ Here are the relations and variables of the frontend components (classes). We re
 - Request: `GET`
 - Response
   - Status : `200 OK`
+
         ```json
         {
-        "id": number,
-        "user": number,
-        "first_query": string,
-        "is_deleted": boolean,
-        "timestamp": date,
-        "user_chat": [
-            {
-                "id": number,
-                "gpt_chat": [
-                    {
-                        "id": number,
-                        "answer": string,
-                        "is_deleted": boolean,
-                        "timestamp": date,
-                        "user_chat": number
-                    }
-                ],
-                "query": string,
-                "is_deleted": boolean,
-                "timestamp": date,
-                "log": string,
-                "items": [ number ]
-            }
-        ],
+            "id": number,
+            "user": number,
+            "first_query": string,
+            "is_deleted": boolean,
+            "timestamp": date,
+            "user_chat": [
+                {
+                    "id": number,
+                    "gpt_chat": [
+                        {
+                            "id": number,
+                            "answer": string,
+                            "is_deleted": boolean,
+                            "timestamp": date,
+                            "user_chat": number
+                        }
+                    ],
+                    "query": string,
+                    "is_deleted": boolean,
+                    "timestamp": date,
+                    "log": string,
+                    "items": [ number ]
+                }
+            ]
         }
         ```
+
   - Status : `404 Not Found`
+
         ```json
         {
             "detail": "Not found."
@@ -278,6 +283,7 @@ Here are the relations and variables of the frontend components (classes). We re
 - Request: `GET`
 - Response
   - Status : `200 OK`
+
         ```json
         [
         {
@@ -297,7 +303,9 @@ Here are the relations and variables of the frontend components (classes). We re
         }
         ]
         ```
+
   - Status : `404 Not Found`
+  
         ```json
         {
             "detail": "Not found."
