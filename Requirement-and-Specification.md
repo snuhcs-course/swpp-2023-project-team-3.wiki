@@ -111,6 +111,8 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 - Showcasing the latest fashion trends, suggestions, and popular items.
 -  users can choose one of the following searching options(Conversational Search / Grid Search)
 ### 7.2.4 Grid Search Page
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/searchGridView.png?raw=true" width="30%">
+
 - This page serves as the central hub for users to search for fashion products and create new queries.
 
 - Users can perform the following steps:<br/>
@@ -128,6 +130,8 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 - A page where users can interact with a chatbot in a conversational manner to get fashion ideas or refine search results.
 - The chatbot accepts search queries in natural language and provides responses.
 ### 7.2.8 Item Page
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/itemView.png?raw=true" width="30%">
+
 - A page where users can view detailed information about specific fashion items. Users can check product images, descriptions, prices.
 - When they click the purchase button, they are directed to other available purchase sites.
 ### 7.2.10 Search history tab

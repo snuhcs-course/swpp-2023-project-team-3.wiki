@@ -370,7 +370,174 @@ The corresponding row in file dresses_description.csv is:
 | -------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | ---------- | ------------------- | ---------------------------- |
 | 20843282 | Genie abstract-print dress | Genie abstract-print dress from Margherita Maccapani featuring black/multicolour, stretch-design, abstract pattern print, high neck, extra-long sleeves, straight hem and thigh-length. | Women, Clothing, Dresses, Evening Dresses | Woman  | [https://cdn-images.farfetch-contents.com/20/84/32/82/20843282_50723117_54.jpg](https://cdn-images.farfetch-contents.com/20/84/32/82/20843282_50723117_54.jpg) | Margherita MACCAPANI | AW23       | Elastane, Polyamide | Black, Blue, S9F1 MULTICOLOR |
 
-> # Implementation Plan
+# Query Testing
+## GPT response example
+We have conducted both quantitative and qualitative comparison between natural language query examples and their GPT-refined counterparts.
+
+Below shows the prompt we fed into our GPT `text-davinci-003` model, the query and its corresponding output.
+
+```python
+query = "dark academia"
+prompt = '''
+        [SYSTEM]: Develop upon user's input query and output relevant but more detailed, concrete and diverse fashion items.
+        Do not output anything other than the list of fashion items.
+        Depending on context, limit your output fashion item types within coats, denims, dresses, jackets, knitwear, skirt, tops and trousers.
+        [SYSTEM]: If user query is a specific fashion item, you should return fashion items of the same type.
+        [SYSTEM]: If user query is abstract, you outputs should encapsulate the essense and the style of the query.
+        [SYSTEM]: If user query is totally fashion-irrelevant, you should still return fashion items while trying hard to relate to the query.
+        [SYSTEM]: Even when the user query is impossible to understand, you should still output a list of fashion items at the expense of relevance to query.
+        [USER]: Timeless elegance in fashion
+        [ASSISTANT]: Timeless Trench Coat, Structured Denim Jacket, Floral Print Midi Dress, Oversized Cashmere Knit Sweater, Pleated Hobble Skirt, Embellished Chiffon Blouse
+        [USER]: Striped T-shirt
+        [ASSISTANT]: striped short-sleeved T-shirt, striped long sleeve top, striped long-sleeved cropped T-shirt
+        Your output must be only a list of fashion items related to users query separated by commas, each more than 4 words and less than 70 tokens.
+        Don't say unnecessary things like "Sorry, I don't understand.".
+        ''' \
+        f"[USER]: {query}" \
+        "[ASSISTANT]:"
+
+response = openai.Completion.create(
+                model="text-davinci-003",
+                prompt=prompt,
+                max_tokens=50,
+                temperature=1,
+                n=1
+                )
+print(response.choices[0].text.strip())
+```
+```bash
+Houndstooth Cashmere Jacket, Textured Tweed Blazer, Herringbone Wool Blazer, Tan Wide Leg Trousers, Burgundy Polo Neck Jumper, Tartan Check Skirt.
+```
+## Comparison between original and GPT-refined queries
+### Quantitative Approach
+Likewise, for the list of example queries of three categories&mdash;`abstract.txt`, `nonabstract.txt`, `random.txt`&mdash;we have generated their corresponding GPT-refined queries for comparison. Each category is made up of 50 queries.
+```
+# abstract.txt
+"Timeless elegance in fashion"
+...
+# nonabstract.txt
+"Black leather biker jacket"
+...
+# random.txt
+"Best hiking trails in the Rockies"
+...
+```
+For each query, GPT returns a list of around 6 to 7 relevant fashion items.
+```
+# gpt-davinci-abstract.txt
+1: Timeless Trench Coat, Structured Denim Jacket, Floral Print Midi Dress, Oversized Cashmere Knit Sweater, Pleated Hobble Skirt, Embellished Chiffon Blouse
+...
+# gpt-davinci-nonabstract.txt
+1: Black Leather Motorcycle Jacket, Slim-Fit Black Leather Biker Jacket, Quilted Leather Biker Jacket, Double Buckle Leather Biker Jacket, Cropped Leather Biker Jacket.
+...
+# gpt-davinci-random.txt
+1: Oversize Weatherproof Down Jacket, Stretchy Rugged Denim Jeans, Hiking High Ankle Boots, Sleeveless Fleece Vest, Lightweight Jogger Pants, Breathable Quick-dry T-shirt
+```
+Then we compute `top_five_similarity` for each queries.
+```python
+def get_similarity(query):
+    # Encode the query text to get a text embedding
+    text_embedding = fclip.encode_text([query], 32)[0]
+
+    # Compute similarities between the text embedding and image embeddings
+    similarities = np.dot(text_embedding, image_embeddings.T)
+
+    # Get the indices of the objects sorted by similarity
+    sorted_indices = np.argsort(similarities)[::-1]
+
+    top_five_similarity = np.mean(similarities[sorted_indices][:5])
+```
+```python
+summary_df[['Top Five Similarity']]
+```
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Query Type</th>
+      <th>Top Five Similarity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Abstract</td>
+      <td>0.251883</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Non-Abstract</td>
+      <td>0.308168</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Random</td>
+      <td>0.158722</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+```python
+davinci_summary_df[['Top Five Similarity']]
+```
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Query Type</th>
+      <th>Top Five Similarity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Abstract</td>
+      <td>0.320146</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Non-Abstract</td>
+      <td>0.311109</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Random</td>
+      <td>0.308157</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+We can observe that GPT-refining is effective in making queries more concrete and fashion-relevant especially for the case of abstract and random queries. The gain in `Top Five Similarity` metric is 27%, 0.95%, and 94% for `Abstract`, `Non-Abstract`, and `Random` categories, respectively.
 
 > # Testing Plan
 For testing, we decided to use BDD(Behavior-Driven-Design). We aim to achieve the code coverage over 90%.
