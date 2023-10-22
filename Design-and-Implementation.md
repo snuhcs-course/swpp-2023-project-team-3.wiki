@@ -1,7 +1,8 @@
 > # Document Revision History
-#### 2023.10.08 ver 0.00
-
-***
+| Date | Version | Details
+|--|--|--|
+| 2023.10.08 | ver 1.0 | inital document |
+| 2023.10.22 | ver 1.1 | update frontend, backend details & add quantitative query testing results |
 > # System Architecture
 ![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/backendArchitectureHorizontal.jpeg?raw=true)
 Our backend is hosted on AWS and is divided into three main components
