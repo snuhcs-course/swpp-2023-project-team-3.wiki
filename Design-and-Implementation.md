@@ -3,7 +3,7 @@
 
 ***
 > # System Architecture
-![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/backendArchitectureHorizontal.jpg?raw=true)
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/backendArchitectureHorizontal.jpeg?raw=true)
 Our backend is hosted on AWS and is divided into three main components
 1. Authentication: AWS Cognito is used for user authentication.
 2. Database (DB): Django framework is utilized on AWS EC2, with PostgreSQL on AWS RDS.
