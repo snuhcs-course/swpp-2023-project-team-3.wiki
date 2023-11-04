@@ -6,7 +6,7 @@
 
 # 2. Project Abstract
 Online shopping provides users with the convenience of browsing and searching through numerous items of various styles and categories without the need to invest time and effort in physically moving around a physical store. However, a new challenge has emerged, as it falls upon the user to formulate queries that lead them to their desired product (Hirsch et al). Traditional search engines primarily rely on tags and text-based filtering, which can make it difficult for users to express their product preferences effectively. Recognizing this issue, previous research has proposed solutions such as natural language search through conversation. Guo et al introduced conversational search for fashion items, as it enables users to receive feedback and formulate queries using comparatives like "longer" or "a deeper blue." Additionally, certain online shopping commerce sites, like FarFetch, support natural language queries such as "white blouse" without the need to toggle filter buttons.  
-We present "Try-tri," a fashion search application that allows users to search for FarFetch items using both abstract natural language and conversational bots. By integrating a fine-tuned GPT model with the FashionCLIP model, our system can process detailed queries as well as abstract ones like "summer style" or "balletcore." Users can choose between traditional grid search and conversational search, depending on whether they prioritize efficiency or variety. This application addresses the limitations of current fashion search engines by bridging the gap between natural language queries and abstract concepts, making it easier for users to discover the perfect items. Furthermore, for users unsure about their search terms, a chatbot-driven search engine permits iterative query refinement until they are satisfied. This app caters to a diverse user base but primarily targets fashion enthusiasts who seek unique fashion items but may not possess an in-depth knowledge of fashion terminology
+We present "Try-Ot," a fashion search application that allows users to search for FarFetch items using both abstract natural language and conversational bots. By integrating a fine-tuned GPT model with the FashionCLIP model, our system can process detailed queries as well as abstract ones like "summer style" or "balletcore." Users can choose between traditional grid search and conversational search, depending on whether they prioritize efficiency or variety. This application addresses the limitations of current fashion search engines by bridging the gap between natural language queries and abstract concepts, making it easier for users to discover the perfect items. Furthermore, for users unsure about their search terms, a chatbot-driven search engine permits iterative query refinement until they are satisfied. This app caters to a diverse user base but primarily targets fashion enthusiasts who seek unique fashion items but may not possess an in-depth knowledge of fashion terminology
 
 ### References
 1. Guo, Xiaoxiao et al. “Dialog-based Interactive Image Retrieval.” Neural Information Processing Systems (2018).
@@ -15,7 +15,7 @@ We present "Try-tri," a fashion search application that allows users to search f
 <br/>
 
 # 3. Customer
-The primary target user for the "Try-tri" fashion search app consists of users who are passionate about fashion but have limited familiarity with fashion terminology and are seeking to discover unique fashion items.
+The primary target user for the "Try-Ot" fashion search app consists of users who are passionate about fashion but have limited familiarity with fashion terminology and are seeking to discover unique fashion items.
 
 <br/>
 
@@ -34,16 +34,74 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 
 ## 5.1 USER STORY
 
-| User Story | User Story Description | Acceptance Criteria |
-| --- | --- | --- |
-| User Story 1: Searching for Specific Fashion Items | As a registered user (Fashion Enthusiast), I want to search for specific fashion items using natural language queries, since I do not have a complete understanding of fashion terminology. | - Given I am on the app's homepage, When I enter a search query like "red summer dress" or a more abstract query like "vintage style" and submit it, Then I should see a list of search results matching my query. |
-| User Story 2: Conversational Fashion Inspiration | As a registered user (Fashion Enthusiast), I want a convenient way of searching for fashion items using a chatbot. Also, using the chatbot, I want to be able to refine my query by getting help from the chatbot agent. | - Given I select the conversational search option, When I provide information like "I need a formal outfit for a party" in the chat with the bot, Then the bot should respond with fashion suggestions for a formal party outfit. |
-| User Story 3: User Assistance in Query Formulation | As a registered user (Fashion Enthusiast), I want the app to provide me with alternative search terms and refined queries, so that I can find more accurate fashion items. | - When I submit the query, Then the app should display a message suggesting alternative search terms based on my original query. |
-| User Story 4: User Login | As a user, I want to be able to log in to my account. | - When I provide valid login credentials on the login page and click "Log In," Then I should be granted access to my account. |
-| User Story 5: User Logout | As a user, I want to be able to log out of my account. | - When I click the "Log Out" option while logged in, Then I should be logged out and redirected to the login page. |
-| User Story 6: Account Creation | As a user, I want to be able to create a new account. | - When I fill out the signup form and click "Create Account," Then a new account should be created, and I should be redirected to the login page. |
-| User Story 7: Auto-Login | As a user, I want the option for "auto-login" to be available. | - When I enable the "auto-login" option, Then I should be automatically logged into the app during subsequent visits without re-entering login credentials. |
-| User Story 8: Password Recovery | As a user, I want the ability to recover my password if forgotten. | - When I request a password recovery link via email and set a new password, Then I should regain access to my account. |
+**5.1.1 User Story 1: Finding the Perfect Outfit Style**
+
+*User*: Sarah, a fashion enthusiast and a user of our "Try-Ot" fashion search app.
+
+*Story Description*:
+
+1. Sarah launches the "Try-Ot" app on her mobile device. She's planning to find the perfect outfit for an upcoming party, but she's not exactly sure what she's looking for.
+2. On the app's home tab, she's presented with the option to use conversational search or grid search. She decides to start with conversational search as it might provide her with some fashion inspiration.
+3. In the conversational chat with the app's chatbot, Sarah types, "I need a unique and stylish outfit for a party." The chatbot responds by suggesting different fashion styles and options, helping her narrow down her preferences.
+4. After some back-and-forth with the chatbot, Sarah decides she's interested in a style similar to a "Vintage Hollywood Glam" look. She thanks the chatbot and decides to explore grid search to see more detailed options.
+5. Sarah navigates to the Grid Search Page and enters "Vintage Hollywood Glam" as her search query. The app uses a GPT model to refine her query and provides search results that match her style preference.
+6. While browsing the search results, Sarah notices an image that perfectly fits the Vintage Hollywood Glam style she's looking for. She clicks on the image to get more details about the outfit.
+7. The app's item page provides detailed information about the outfit, including the price, available sizes, and a link to purchase it from a retailer. Sarah decides to proceed with the purchase and clicks on the "Buy Now" button.
+8. Instead of completing the purchase within the app, it redirects her to the retailer's website to complete the transaction securely.
+9. After making the purchase, Sarah is satisfied with her choice and returns to the app to save her search history and discover more fashion ideas for future events.
+
+**5.1.2 User Story 2: Daily Outfit Inspiration**
+
+*User*: Alex, a young professional who wants daily outfit inspiration using the "Try-Ot" fashion search app.
+
+*Story Description*:
+
+1. Alex opens the "Try-Ot" app in the morning while getting ready for work. He's looking for fresh and stylish outfit ideas for the day.
+2. On the app's home tab, he selects the grid search option to quickly browse through various outfit styles.
+3. Alex enters "smart casual work outfit" in the search bar, and the app generates a list of smart casual outfit suggestions for the work environment.
+4. He scrolls through the grid of outfit images, and one outfit catches his eye. He taps on it to view more details, including where to purchase the items.
+5. Satisfied with his choice, Alex saves the outfit as his daily inspiration and quickly gets dressed for work.
+
+**5.1.3 User Story 3: Removing Unwanted Queries**
+
+*User*: Emma, a fashion enthusiast using the "Try-Ot" fashion search app to delete unwanted queries from the improved queries generated by GPT.
+
+*Story Description*:
+
+1. Emma is looking for fashion ideas for a new trend and opens the "Try-Ot" app.
+2. She navigates to the grid search page and enters "spring fashion ideas" into the search bar.
+3. The app generates various improved queries for "spring fashion ideas" using GPT.
+4. Emma decides that some of the queries do not match her requirements and wishes to delete them.
+5. She clicks the delete icon next to each query to remove the unwanted queries.
+6. By removing the queries, Emma fine-tunes the improved queries and searches for the desired fashion ideas accurately.
+
+
+**5.1.4 User Story 4: Fashion Enthusiast's Party Planning**
+
+*User*: Michael, a fashion enthusiast who is hosting a themed costume party and needs help with costume ideas using the "Try-Ot" app.
+
+*Story Description*:
+
+1. Michael is organizing a costume party with a "Retro Disco" theme and wants creative costume ideas for himself and his friends.
+2. He opens the "Try-Ot" app and selects the grid search option. In the search bar, he types "retro disco costume ideas."
+3. The app generates a list of fun and funky costume suggestions inspired by the disco era.
+4. Michael explores the costume options and saves a few of his favorite ideas. He also shares the ideas with his friends using the app's sharing feature.
+5. With costume ideas in hand, Michael and his friends plan their retro disco outfits for the upcoming party.
+
+
+**5.1.5 User Story 5: Convenient Search History Utilization**
+
+*User*: Mickey, a fashion enthusiast using the "Try-Ot" fashion search app and looking to effectively utilize their search history.
+
+*Story Description*:
+
+1. Mickey is in search of a new outfit for a specific event. She opens the "Try-Ot" app and runs it.
+2. Having searched for similar events in the past, she wants to make use of her previous search history.
+3. On the app's home tab, she clicks on "Search History" or "Previous Searches" button.
+4. The app displays her previous search history, showing the styles and items she searched for in the past.
+5. Mickey clicks on the "Vintage Dresses" item she had searched for previously to revisit the previous search results.
+6. She reselects one of the dresses she liked before and checks its details.
+7. By utilizing her search history, Mickey easily finds the desired outfit and revisits items she had liked before, saving her time.
 
 ## 5.2 USE CASES
 
@@ -55,7 +113,7 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 | Goal | Allow users to search for a specific fashion item. |
 | Actor | Registered Users (Fashion Enthusiasts) |
 | Pre-conditions | User is logged in and the app is open. |
-| Main Scenario | 1. User enters a search query (e.g., "white blouse"). |
+| Main Story | 1. User enters a search query (e.g., "white blouse"). |
 |  | 2. The system processes the query. |
 |  | 3. The system displays search results matching the query. |
 |  | 4. User can browse through the search results. |
@@ -70,7 +128,7 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 | Goal | Enable users to have a conversation with a chatbot to discover fashion inspiration. |
 | Actor | Registered Users (Fashion Enthusiasts) |
 | Pre-conditions | User is logged in and the app is open. |
-| Main Scenario | 1. User selects the conversational search option. |
+| Main Story | 1. User selects the conversational search option. |
 |  | 2. The chatbot asks the user for fashion preferences. |
 |  | 3. User provides information, such as style, occasion, or mood (e.g., "I want a casual summer outfit"). |
 |  | 4. The chatbot generates fashion suggestions based on user input. |
