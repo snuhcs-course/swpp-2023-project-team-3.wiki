@@ -668,11 +668,11 @@ davinci_summary_df[['Top Five Similarity']]
 We can observe that GPT-refining is effective in making queries more concrete and fashion-relevant especially for the case of abstract and random queries. The gain in `Top Five Similarity` metric is 27%, 0.95%, and 94% for `Abstract`, `Non-Abstract`, and `Random` categories, respectively.
 
 > # Testing Plan
-For testing, we decided to use BDD(Behavior-Driven-Design). We aim to achieve the code coverage over 90%.
+For testing, we decided to use BDD(Behavior-Driven-Design). 
 ## Unit testing
 Every component and module should be tested. In each sprint, we would test implemented modules with following frameworks. 
 * Django : we will use python.unittest framework
-* Kotlin : we will use Kotlin testing library (e.g. junit)
+* React Native : we will use React Native testing library (e.g. Jest)
 ## Functional Testing
 Each API(backends) and View(frontends) should be tested. We will create mock data for models, including User, SearchLog, ChatLog, and ML/DL models. Each feature will be tested based on user story scenario. Mock will be used to replicate interaction with backend.
 ## Integration 
