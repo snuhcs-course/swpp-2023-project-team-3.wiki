@@ -70,6 +70,11 @@ Here are the relations and variables of the frontend components (classes). We re
 ![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/frontEndClassDiagram.jpg?raw=true)
 
 # Backend
+## Backend Class Diagam
+Here is the class diagram of Django Project Tryot. The relations between the class Model and class Serializer is shown on the diagram with UML notations. 
+
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/Backend_class_diagram.jpg?raw=true)
+
 ## Model Details
 Here is Entity-Relationship diagram for model design.
 
