@@ -1,10 +1,11 @@
-> # Document Revision History
+# Document Revision History
 | Date | Version | Details
 |--|--|--|
 | 2023.10.08 | ver 1.0 | inital document |
 | 2023.10.22 | ver 1.1 | update frontend, backend details & add quantitative query testing results |
 | 2023.11.05 | ver 1.2 | update backend details & api |
-> # System Architecture
+
+# System Architecture
 ![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/backendArchitectureHorizontal_new.png?raw=true)
 Our backend is hosted on AWS and is divided into three main components
 1. Authentication: Django Rest Framework(DRF) is used for user authentication.
@@ -13,10 +14,11 @@ Our backend is hosted on AWS and is divided into three main components
 
 <br>
 
-> <strong>💡 The Reason of the System Architecture</strong><br>
+<strong>💡 The Reason of the System Architecture</strong><br>
 We use Django with PostgreSQL as our database management system, allowing flexible schema management. For our models, we build Docker images, upload them to Amazon Elastic Container Registry (ECR), and load the images through the SageMaker endpoint. This approach is chosen because we focus on inference-only models, and dealing with dependencies can be challenging for full model creation within SageMaker. ECR simplifies version control and management of the chosen model, making it a suitable component of our backend architecture.
-## MVVM
-### View Details
+
+# Frontend Details
+## View Flow
 ![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/viewFlow_crop.jpg?raw=true)
 1. Home Tab
     * Allows the user to type a natural language query into the search bar. 
@@ -63,17 +65,17 @@ We use Django with PostgreSQL as our database management system, allowing flexib
     * The user can sign up using email, id, nickname, password, gender, and age. 
     * We take user gender as to help the search session.
     
-### Model Details
+## Frontend Class Diagram
+Here are the relations and variables of the frontend components (classes). We represent inheritance, composition using UML notations. Normal arrows show the transition of views. 
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/frontEndClassDiagram.jpg?raw=true)
+
+# Backend
+## Model Details
 Here is Entity-Relationship diagram for model design.
 
 ![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/dbschema.jpg?raw=true)
 
 Rectangle stands for an entity set, PK stands for primary key, and FK stands for foreign key. Underlined attributes in entity sets are the primary key. There is a line connecting each entity, whether it is one-to-one or one-to-many relationship.
-
-> # Implementation Details
-## Frontend Details
-Here are the relations and variables of the frontend components (classes). We represent inheritance, composition using UML notations. Normal arrows show the transition of views. 
-![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/frontEndClassDiagram.jpg?raw=true)
 
 ## Backend Details
 | APIs | get | post | put | delete |
@@ -440,7 +442,7 @@ Here are the relations and variables of the frontend components (classes). We re
     
         
 
-## ML/DL model Details
+# ML/DL model Details
 #### 1. Search Engine
 ![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/searchEngine.png?raw=true)
 
@@ -667,7 +669,7 @@ davinci_summary_df[['Top Five Similarity']]
 
 We can observe that GPT-refining is effective in making queries more concrete and fashion-relevant especially for the case of abstract and random queries. The gain in `Top Five Similarity` metric is 27%, 0.95%, and 94% for `Abstract`, `Non-Abstract`, and `Random` categories, respectively.
 
-> # Testing Plan
+# Testing Plan
 For testing, we decided to use BDD(Behavior-Driven-Design). 
 ## Unit testing
 Every component and module should be tested. In each sprint, we would test implemented modules with following frameworks. 
