@@ -3,6 +3,7 @@
 |--|--|--|
 | 2023.10.08 | ver 1.0 | inital document |
 | 2023.10.22 | ver 1.1 | add user story and non-functional requirements |
+| 2023.11.05 | ver 1.2 | add reason of the GPT Refining function & view images |
 
 # 2. Project Abstract
 Online shopping provides users with the convenience of browsing and searching through numerous items of various styles and categories without the need to invest time and effort in physically moving around a physical store. However, a new challenge has emerged, as it falls upon the user to formulate queries that lead them to their desired product (Hirsch et al). Traditional search engines primarily rely on tags and text-based filtering, which can make it difficult for users to express their product preferences effectively. Recognizing this issue, previous research has proposed solutions such as natural language search through conversation. Guo et al introduced conversational search for fashion items, as it enables users to receive feedback and formulate queries using comparatives like "longer" or "a deeper blue." Additionally, certain online shopping commerce sites, like FarFetch, support natural language queries such as "white blouse" without the need to toggle filter buttons.  
@@ -168,13 +169,18 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 ### 7.2.1 Initialize
 - Starting page
 ### 7.2.2 Login
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/login%20page.png?raw=true" width="30%">
+
 - The starting screen where users can log in to the app or create an account.
 - Social login is alse available.
 ### 7.2.3 Home Tab
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/home%20page.png?raw=true" width="30%">
+
 - Showcasing the latest fashion trends, suggestions, and popular items.
 -  users can choose one of the following searching options(Conversational Search / Grid Search)
 ### 7.2.4 Grid Search Page
 <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/searchGridView.png?raw=true" width="30%">
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/querymodal%20view.png?raw=true" width="30%">
 
 - This page serves as the central hub for users to search for fashion products and create new queries.
 
@@ -184,10 +190,14 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 3. **Display Search Results:** Based on the entered or enhanced query, search results are displayed below in a grid format. Each search result includes product images, descriptions, and prices, allowing users to select the items they desire.
 
 ### 7.2.5 My Page Tab
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/myTab%20page.png?raw=true" width="30%">
+
 - Show user email, nickname.
 - Show a button where user can turn on/off gpt guidance.
 
 ### 7.2.6 Sign Up Page
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/signup%20page.png?raw=true" width="30%">
+
 - Input : email, id, nickname, password, gender, age
 ### 7.2.7 Chat Search Page
 - A page where users can interact with a chatbot in a conversational manner to get fashion ideas or refine search results.

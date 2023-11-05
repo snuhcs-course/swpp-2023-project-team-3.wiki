@@ -3,6 +3,7 @@
 |--|--|--|
 | 2023.10.08 | ver 1.0 | inital document |
 | 2023.10.22 | ver 1.1 | update frontend, backend details & add quantitative query testing results |
+| 2023.11.05 | ver 1.2 | update backend details & api |
 > # System Architecture
 ![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/backendArchitectureHorizontal_new.png?raw=true)
 Our backend is hosted on AWS and is divided into three main components
@@ -82,11 +83,15 @@ Here are the relations and variables of the frontend components (classes). We re
 | api/user/logout/ | X | Log out | X | X |
 | api/user/token-check | Check if Token is available | X | X | X|
 | api/user/user_info | Get User info | X | Edit User info | X |
+| api/user/change-password | X | X | Edit User Password | X |
 | api/item/item_info | Get Item info | X | X | X |
 | api/search/catalog/ | Get Items | X | X | X |
 | api/search/chatbot/ | Get Items and gpt answer | X | X | X |
 | api/history/ | Get search history | X | X | X |
 | api/history/detail | Get chatroom or search catalog | X | X | Delete chatroom or search catalog |
+| api/history/item-search-record | X | Item Search Record | X | X |
+| api/history/search-record | X | Search Record | X | X |
+| invocations | X | Find Items | X | X |
 
 1\. user 
 
@@ -187,7 +192,41 @@ Here are the relations and variables of the frontend components (classes). We re
             "age": number
         }
         ```
+1-6\. change password
+- Endpoint : /user/change-password
+- Request (`put`)
+    ```json
+        header {
+            Authorization : "Token YOUR_TOKEN_GOES_HERE"
+        }
 
+        body{
+            "user_id" : number,
+            "old_password" : string?,
+            "new_password" : string?
+        }
+    ```
+- Response
+    - Status : `400_BAD_REQUEST`
+        ```json
+        {
+            "old_password": {
+                "old_password": "Old password is not correct"
+            }
+        }
+        ```
+    - Status : `200 ok`
+        ```json
+        {
+            "id": number,
+            "username": string,
+            "email": string,
+            "nickname": string,
+            "gender": "M" | "F",
+            "age": number,
+            "token": string
+        }
+        ```
 2\. item
 
 2-1\. item_info
@@ -316,6 +355,90 @@ Here are the relations and variables of the frontend components (classes). We re
             "detail": "Not found."
         }
         ```
+
+3-3\. item search record
+- Endpoint : /history/item-search-record
+- Request (`POST`)
+    ```json
+        {
+            "item": int,
+            "search": int,
+            "similarirty": float,
+        }
+    ```
+- Response
+    - Status : `201 ok`
+    - Status : `400 Bad Request`
+    
+3-4\. search record
+- Endpoint : /history/search-record
+- Request (`POST`)
+    ```json
+        {
+            "user" : int, 
+            "query" : string,
+            "gpt_query1" : string,
+            "gpt_query2" : string,
+            "gpt_query3" : string,
+        }
+    ```
+- Response
+    - Status : `201 ok`
+    ```json
+        {
+            "user_id" : int, 
+            "log_id":int
+        }
+    ```
+
+4\. model
+
+4-1\. find items
+- Endpoint : /invocations
+- Request (`POST`)
+    ```json
+        {
+            "user_id":number,
+	        "text": string //user query in raw text
+        }
+    ```
+- Response
+    - Status : `200 ok`
+    ```json
+        {
+            "user_id": number,
+            "log_id": num
+            "text" : String[],
+            "items": {
+                "query" : {int:float, int:float, ...},
+                "gpt_query1" : {int:float, int:float, ...},
+                "gpt_query2" : {int:float, int:float, ...},
+                "gpt_query3" : {int:float, int:float, ...} 
+            },
+            "timestamp":number
+        }
+    ```
+    - Status : `400`
+    ```json
+        {
+            "Your query is not related to Fashion."
+        }
+    ```
+    - Status : `424`
+    ```json
+        {
+            "GPT is not available, please turn it off."
+        }
+    ```
+    - Status : `500`
+    ```json
+        {
+            "Internal Server is not working."
+        }
+    ```
+
+    
+        
 
 ## ML/DL model Details
 #### 1. Search Engine
