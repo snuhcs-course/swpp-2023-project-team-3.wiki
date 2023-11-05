@@ -162,52 +162,50 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 ## **7.2 VIEW**
 
 <div style='display : flex; justidy-content : center; align-item : center;'>
-<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/view_launch.png?raw=true" width="30%" style="margin-right : 5%">
-<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/view_home.png?raw=true" width="30%" style="margin-right : 5%">
-<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/view_chatbot%20search.png?raw=true" width="30%">
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/view_launch.png?raw=true" width="20%" style="margin-right : 5%">
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/view_home.png?raw=true" width="20%" style="margin-right : 5%">
+<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/view_chatbot%20search.png?raw=true" width="20%">
 </div>
 
 
 ### 7.2.1 Initialize
 - Starting page
 ### 7.2.2 Login
-<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/login%20page.png?raw=true" width="30%">
+| <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/login%20page.png?raw=true" width="50%"> | The starting screen where users can log in to the app or create an account.|
+|:---|---:|
 
-- The starting screen where users can log in to the app or create an account.
-- Social login is alse available.
+
 ### 7.2.3 Home Tab
-<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/home%20page.png?raw=true" width="30%">
-
-- Showcasing the latest fashion trends, suggestions, and popular items.
--  users can choose one of the following searching options(Conversational Search / Grid Search)
+| <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/home%20page.png?raw=true"> | Showcasing the latest fashion trends, suggestions, and popular items. Users can choose one of the following searching options (Conversational Search / Grid Search). |
+|:--- |---:|
 ### 7.2.4 Grid Search Page
-<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/searchGridView.png?raw=true" width="30%">
-<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/querymodal%20view.png?raw=true" width="30%">
+| <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/searchGridView.png?raw=true" width="70%">| This page serves as the central hub for users to search for fashion products and create new queries. |
+|:--- |---:|
 
-- This page serves as the central hub for users to search for fashion products and create new queries.
+| <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/querymodal%20view.png?raw=true" width="40%"> | Users can see the ChatGPT refined queries, and turn them on/off to regenerate the search results. |
+|:--- |---:|
 
-- Users can perform the following steps:<br/>
+
+Users can perform the following steps:<br/>
 1. **Query Input:** Users can input search terms or filters into the search bar.
 2. **GPT-Powered Enhancement:** As users input their queries, the GPT model can analyze the input and suggest improved search queries. These enhanced queries help users find the desired products more accurately.
 3. **Display Search Results:** Based on the entered or enhanced query, search results are displayed below in a grid format. Each search result includes product images, descriptions, and prices, allowing users to select the items they desire.
 
 ### 7.2.5 My Page Tab
-<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/myTab%20page.png?raw=true" width="30%">
 
-- Show user email, nickname.
-- Show a button where user can turn on/off gpt guidance.
+| <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/myTab%20page.png?raw=true" width="30%"> | Shows user email, nickname. Also, users can toggle a button to turn on/off gpt guidance. |
+|:--- |---:|
 
 ### 7.2.6 Sign Up Page
-<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/signup%20page.png?raw=true" width="30%">
+| <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/signup%20page.png?raw=true" width="30%"> | Input : email, id, nickname, password, gender, age |
+|:--- |---:|
 
-- Input : email, id, nickname, password, gender, age
-### 7.2.7 Chat Search Page
+### 7.2.7 Chat Search Page (TODO)
 - A page where users can interact with a chatbot in a conversational manner to get fashion ideas or refine search results.
 - The chatbot accepts search queries in natural language and provides responses.
 ### 7.2.8 Item Page
-<img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/itemView.png?raw=true" width="30%">
+| <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/itemView.png?raw=true" width="100%"> | A page where users can view detailed information about specific fashion items. Users can check product images, descriptions, prices. When they click the purchase button, they are directed to other available purchase sites. |
+|:--- |---:|
 
-- A page where users can view detailed information about specific fashion items. Users can check product images, descriptions, prices.
-- When they click the purchase button, they are directed to other available purchase sites.
-### 7.2.10 Search history tab
+### 7.2.10 Search history tab (TODO)
 - A page where users can view their previous search history. Users can review past search queries and conduct searches again.
