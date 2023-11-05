@@ -674,8 +674,43 @@ For testing, we decided to use BDD(Behavior-Driven-Design).
 ## Unit testing
 Every component and module should be tested. In each sprint, we would test implemented modules with following frameworks. 
 * Django : we will use python.unittest framework
-* React Native : we will use React Native testing library (e.g. Jest)
-## Functional Testing
-Each API(backends) and View(frontends) should be tested. We will create mock data for models, including User, SearchLog, ChatLog, and ML/DL models. Each feature will be tested based on user story scenario. Mock will be used to replicate interaction with backend.
+### Frontend testing for React Native
+ * A comprehensive testing plan for the React Native front-end will be established using a combination of **Jest** and **Detox**.
+ * **Jest** will serve as the primary framework for unit testing, providing a robust and efficient environment for testing individual components, functions, and modules. It will ensure code reliability, facilitate test-driven development, and promote the detection of regression issues during development. 
+ * **Detox**  will be employed for end-to-end testing to simulate real user interactions and scenarios, focusing on the verification of application functionality across various devices and platforms. 
+ * This combination of Jest and Detox will enable us to maintain code quality, identify and address potential bugs, and deliver a resilient and user-friendly front-end that meets the highest standards of performance and functionality. 
+ * An example of the testing code is below. 
+
+```javascript
+const { device, expect, element, by } = require('detox');
+import { init, installApp, cleanup } from 'detox';
+
+beforeAll(async () => {
+  await init();
+  await installApp();
+});
+
+describe('Login Screen', () => {
+  // Common setup using beforeEach or beforeAll can be defined here
+
+  it('should allow the user to log in', async () => {
+    // Any required setup code can be added here
+
+    await device.launchApp();
+
+    await element(by.id('usernameInput')).typeText('testuser');
+    await element(by.id('passwordInput')).typeText('testpassword');
+    await element(by.id('signInButton')).tap();
+
+    // Assertions to verify expected behavior can be added here
+    await expect(element(by.text('Welcome'))).toBeVisible();
+  });
+});
+
+afterAll(async () => {
+  await cleanup();
+});
+```
+
 ## Integration 
 * All user stories should be covered.
