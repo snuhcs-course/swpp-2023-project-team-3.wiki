@@ -452,40 +452,39 @@ The user can search with abstract everyday natural language, be it 'back to scho
 
 To enhance user experience, Triot offers chatbot search as well. Users can switch between search bar mode and chatbot mode with the toggle button located in the home. Some of the key differences between using a chatbot and a search bar is that the former enables conversational search. That is, the previous query inputs are stored in 'memory' and users can gradually direct their conversation to get more accurate search inputs.
 
-In response to their query input, users will get provided relevant clothing items and their corresponding links in our app.
+Each call to a GPT model is independent, which means that we need internal logic to store previous conversations.
+To provide such chat-like experience, we utilize the LangChain library, which facilitates setting context for GPT by managing prompts.
 
-Additionally, we make use of LangChain to manage prompting and set context for GPT. 
+Below is an example of formatted prompt we feed into our GPT model.
 
-```python
-from langchain.llms import OpenAI
+````bash
+> Entering new LLMChain chain...
+Prompt after formatting:
+System: 
+            You are a helpful and friendly chatbot designed to help humans with shopping the fashion items they want.
+            The human will talk to you to in the hope that you will suggest detailed and concrete fashion items that suits his/her needs.
+            Your output should be of a json format as follows.
+            
+System: The output should be a markdown code snippet formatted in the following schema, including the leading and trailing "```json" and "```":
 
-openai = OpenAI(
-    model_name = "text-davinci-003"
-    openai_api_key = "YOUR_KEY"
-)
-
-prompt = """ Answer to user's input queries based on the context below.
-
-Context: You are a kind chatbot designed to faciliate users to search for clothing styles that they want. They will ask you to give them a list of clothing items in our app based on their preferences. Your job is to translate their fashion preferences expressed in abstract everyday language into unambiguous and technical fashion keywords. 
-
-Here are some examples:
-
-User: I want back-to-school clothes for the new semester. What should I wear?
-
-Chatbot: (Send the list [Black velvet skirts, knee-high stockings, leather shoes, beige cotton wide pants] to the system)
-System: (Retrieves image and shopping links for the above fashion items)
-
-Chatbot: Sure, I think black velvet skirts, knee-high stockings, leather shoes and beige cotton wide pants would be a great idea! Here are the images and their corresponding shopping links.
-
-User: What should I wear for my university festival tomorrow?
+```json
+{
+        "answer": string  // Answer to the human's question. This is the only part that will be visible to the human.
+        "summary": string  // A short phrase that can encapsulate what the human wants
+        "fashion_items": list  // list of fashion items generated in your answer above to the human. separated by commas, surrounded with brackets
+}
+```
+System: 
+            Don't suggest fashion item types outside of coats, denims, dresses, jackets, knitwear, skirt, tops and trousers.
+            Your output should always be of a json format with the three keys "answer", "summary" and "fashion_items" as specified below, no matter the human input.
+            Do not output anything other than the specified json markdown snippet code.
+            You must output following the specified json format.
+        
+Human: What should I wear for my birthday? Give me some recommendations
 AI: 
-"""
 
-print(openai(prompt))
-```
-```bash
-Pastel crop tops, wide-pants
-```
+> Finished chain.
+````
 #### 3. ML Dataset
 We use data crawled from [FarFetch](farfetch.com) as the dataset. They are displayed as shoppable items in our shopping catalogue, and in turn used at inference time with FashionCLIP as well.
 
