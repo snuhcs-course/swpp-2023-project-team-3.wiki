@@ -14,6 +14,11 @@ We present "Try-Ot," a fashion search application that allows users to search fo
 
 <br/>
 
+### 💡 Why GPT in the middle of the process?
+>Through a survey, we provided a specific item to a large number of users and received different types of search queries from them: style-related abstract queries and non-abstract queries containing fashion keywords. Subsequently, we input these user queries into the CLIP model and compared the position of the target item in percentiles when using the original user queries versus refined queries obtained through prompt engineering from the GPT model. We observed that for non-abstract queries, there was minimal variation in the percentile ranking, indicating stable search results. However, for abstract queries, particularly those related to fashion items, refining the queries with GPT led to reduced variance in percentile values, ensuring the consistency and reliability of search outcomes.
+
+<br/>
+
 # 3. Customer
 The primary target user for the "Try-Ot" fashion search app consists of users who are passionate about fashion but have limited familiarity with fashion terminology and are seeking to discover unique fashion items.
 

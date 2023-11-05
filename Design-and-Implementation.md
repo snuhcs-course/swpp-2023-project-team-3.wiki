@@ -4,12 +4,16 @@
 | 2023.10.08 | ver 1.0 | inital document |
 | 2023.10.22 | ver 1.1 | update frontend, backend details & add quantitative query testing results |
 > # System Architecture
-![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/backendArchitectureHorizontal.jpeg?raw=true)
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/backendArchitectureHorizontal_new.png?raw=true)
 Our backend is hosted on AWS and is divided into three main components
 1. Authentication: AWS Cognito is used for user authentication.
 2. Database (DB): Django framework is utilized on AWS EC2, with PostgreSQL on AWS RDS.
 3. AI Model Serving: AWS SageMaker is employed to deploy AI models, and OpenSearch is integrated for search functionality using cosine similarity on AI model outputs."
 
+<br>
+
+> <strong>💡 The Reason of the System Architecture</strong><br>
+We use Django with PostgreSQL as our database management system, allowing flexible schema management. For our models, we build Docker images, upload them to Amazon Elastic Container Registry (ECR), and load the images through the SageMaker endpoint. This approach is chosen because we focus on inference-only models, and dealing with dependencies can be challenging for full model creation within SageMaker. ECR simplifies version control and management of the chosen model, making it a suitable component of our backend architecture.
 ## MVVM
 ### View Details
 ![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/viewFlow_crop.jpg?raw=true)
