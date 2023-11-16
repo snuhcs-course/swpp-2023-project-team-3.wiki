@@ -58,6 +58,8 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 8. Instead of completing the purchase within the app, it redirects her to the retailer's website to complete the transaction securely.
 9. After making the purchase, Sarah is satisfied with her choice and returns to the app to save her search history and discover more fashion ideas for future events.
 
+**Scenario**: Natural language to explore the fashion space. **Given** that a customer lacks terminology on specific fashion terminology **when** they enter an absract query like "vintage style"" **then** they are able to browse through items and see item details like a ordinary fashion online shopping space.
+
 **5.1.2 User Story 2: Searching with an abstract query**
 
 *User*: Alex, a young professional who wants daily outfit inspiration using the "Try-Ot" fashion search app.
@@ -71,6 +73,8 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 3. Alex enters "smart casual work outfit" in the search bar, and the app generates a list of smart casual outfit suggestions for the work environment.
 4. He scrolls through the grid of outfit images, and one outfit catches his eye. He taps on it to view more details, including where to purchase the items.
 5. Satisfied with his choice, Alex saves the outfit as his daily inspiration and quickly gets dressed for work.
+
+**Scenario**: Products retrieved by abstract queries should be plausible to the user.**Given** that a customer has an vague idea of what the search results should look like, **when** they enter an abstract query, **then** the search results should be similar to that of the user's idea. 
 
 **5.1.3 User Story 3: Precise query refinement**
 
@@ -87,8 +91,9 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 5. She clicks the delete icon next to each query to remove the unwanted queries.
 6. By being able to immediately see differing search results based on the refined query, Emma is able to learn more on how certain styles or visual aspects are represented with fashion keywords. 
 
+**Scenario**: The app should precisly align query text and item images. **Given** that the user has entered a search query, **when** the user turns on/off the GPT refinement options, **then** the search result should change to match that of the changed query.
 
-**5.1.4 User Story 4: Search Query Formulation**
+**5.1.4 User Story 4: Easy Item Recommendation**
 
 *User*: Michael, a user who is not that interested in fashion but needs help with purchasing items.
 
@@ -100,6 +105,8 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 2. He opens the "Try-Ot" app and selects the chat search option. In the search bar, he types "casual mens tops". 
 3. The app generates three items that fall under the search query.
 4. Without having to explore and deicde, Michael is easily able to purchase items. 
+
+**Scenario**: The chatbot should give three top recommendations to the user. **Given** that the user does not want to waste time on the browsing part of shopping, **when** they ask for results using the chat feature, **then** the app should give the user the top three items that fit his/her query.
 
 
 **5.1.5 User Story 5: Managing search history**
@@ -117,6 +124,8 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 5. Mickey clicks on the "Vintage Dresses" item she had searched for previously to revisit the previous search results.
 6. She reselects one of the dresses she liked before and checks its details.
 7. By utilizing her search history, Mickey easily finds the desired outfit and revisits items she had liked before.
+
+**Scenario**: Users should be able to seamlessly stop/restart search sessions. **Given** that a user likes to search for items with the same query or style, **when** they stop a session but resume it, **then** the exact search session should appear and the user should be able to apply the same actions.
 
 ## 5.2 USE CASES
 
