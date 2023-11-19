@@ -651,7 +651,67 @@ We can observe that GPT-refining is effective in making queries more concrete an
 For testing, we decided to use BDD(Behavior-Driven-Design). 
 ## Unit testing
 Every component and module should be tested. In each sprint, we would test implemented modules with following frameworks. 
-* Django : we will use python.unittest framework
+## Backend testing with Django test module
+### 1. User authentication and account management 
+#### class UsersTestCase
+- Tests the creation and registration of a user, checking for proper attribute setting.
+- Validates user login with both username and email.
+- Manages user tokens for subsequent authenticated requests.
+- Retrieves user information and performs account deletion.
+- Tests password change functionality.
+- Ensures proper logout with token validation.
+- Validates user tokens to maintain session integrity.
+- Tests the User model's string representation for expected output.
+
+#### Coverage Information 
+| File                  | Stmts | Miss | Cover |
+|-----------------------|-------|------|-------|
+| users/admin.py        |   3   |   0  |  100% |
+| users/apps.py         |   4   |   0  |  100% |
+| users/models.py       |  12   |   0  |  100% |
+| users/serializers.py  |  28   |   1  |   96% |
+| users/tests.py        |  80   |   0  |  100% |
+| users/urls.py         |   3   |   0  |  100% |
+| users/views.py        |  96   |   5  |   84% |
+| ---                   |  ---  | ---  |  ---  |
+| **Total**             |  226  |  16  |   93% |
+
+### 2. Retrieving Item Information
+#### class ItemTestCase
+- Creates instances of Brand, Category, and Item models.
+- Saves the instances to the database.
+- Associates the created categories with the item.
+- Sends a GET request to the `/items/item-info/<item_id>/` endpoint.
+- Checks if the response status code is 200.
+
+#### Coverage Information
+
+| File                | Stmts | Miss | Cover |
+|---------------------|-------|------|-------|
+| items/admin.py      |   5   |   0  |  100% |
+| items/apps.py       |   4   |   0  |  100% |
+| items/models.py     |  28   |   3  |   89% |
+| items/serializers.py|  18   |   0  |  100% |
+| items/tests.py      |  20   |   0  |  100% |
+| items/urls.py       |   3   |   0  |  100% |
+| items/views.py      |  12   |   0  |  100% |
+| ---                 |  ---  | ---  |  ---  |
+| **Total**           |  90   |   3  |   97% |
+
+### 3. Searching and Saving Chat and Search History 
+#### class SearchTestCase
+- Query History API: Retrieves query history for a user, validates the response status code (200).
+- Save Chat: Creates a user and item instance, sends a POST request to save chat records, validates the response status code (201).
+- Chat History API: Retrieves chat history for a user, validates the response status code (200).
+- Save Search: Creates a user instance, sends a POST request to save search records, validates the response status code (201).
+- Save Search Item: Calls test_saveSearch to save a search record, creates an item instance, sends a POST request to save search item records, validates the response status code (201).
+
+#### Coverage Information
+* In average, 65% is covered.
+
+
+    
+
 ### Frontend testing for React Native
  * A comprehensive testing plan for the React Native front-end will be established using a combination of **Jest** and **Detox**.
  * **Jest** will serve as the primary framework for unit testing, providing a robust and efficient environment for testing individual components, functions, and modules. It will ensure code reliability, facilitate test-driven development, and promote the detection of regression issues during development. 
