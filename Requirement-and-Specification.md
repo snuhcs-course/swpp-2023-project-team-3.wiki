@@ -4,7 +4,7 @@
 | 2023.10.08 | ver 1.0 | inital document |
 | 2023.10.22 | ver 1.1 | add user story and non-functional requirements |
 | 2023.11.05 | ver 1.2 | add reason of the GPT Refining function & view images |
-| 2023.11.19 | ver 1.3 | update user stories & scenario |
+| 2023.11.19 | ver 1.3 | update user stories & scenario, update screens |
 
 # 2. Project Abstract
 Online shopping provides users with the convenience of browsing and searching through numerous items of various styles and categories without the need to invest time and effort in physically moving around a physical store. However, a new challenge has emerged, as it falls upon the user to formulate queries that lead them to their desired product (Hirsch et al). Traditional search engines primarily rely on tags and text-based filtering, which can make it difficult for users to express their product preferences effectively. Recognizing this issue, previous research has proposed solutions such as natural language search through conversation. Guo et al introduced conversational search for fashion items, as it enables users to receive feedback and formulate queries using comparatives like "longer" or "a deeper blue." Additionally, certain online shopping commerce sites, like FarFetch, support natural language queries such as "white blouse" without the need to toggle filter buttons.  
@@ -219,12 +219,14 @@ Users can perform the following steps:<br/>
 | <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/signup%20page.png?raw=true" width="30%"> | Input : email, id, nickname, password, gender, age |
 |:--- |---:|
 
-### 7.2.7 Chat Search Page (TODO)
-- A page where users can interact with a chatbot in a conversational manner to get fashion ideas or refine search results.
-- The chatbot accepts search queries in natural language and provides responses.
+### 7.2.7 Chat Search Page 
+| <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/develop/docs/images/chatSearchScreen.png?raw=true" width="50%"> | A page where users can interact with a chatbot in a conversational manner to get fashion ideas or refine search results. The chatbot accepts search queries in natural language and provides responses. |
+|:--- |---:|
+
 ### 7.2.8 Item Page
 | <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/itemView.png?raw=true" width="100%"> | A page where users can view detailed information about specific fashion items. Users can check product images, descriptions, prices. When they click the purchase button, they are directed to other available purchase sites. |
 |:--- |---:|
 
-### 7.2.10 Search history tab (TODO)
-- A page where users can view their previous search history. Users can review past search queries and conduct searches again.
+### 7.2.10 Search history tab 
+| <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/develop/docs/images/historyScreen.png?raw=true" width="50%"> | A page where users can view their previous search history. Users can review past search queries and conduct searches again. |
+|:--- |---:|
