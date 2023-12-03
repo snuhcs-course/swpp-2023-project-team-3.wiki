@@ -89,8 +89,8 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 | api/user/register | X | Create new user / Check if username and email etc exists | X | X |
 | api/user/login/ | X | Login | X | X |
 | api/user/logout/ | X | Log out | X | X |
-| api/user/token-check | Check if Token is available | X | X | X|
-| api/user/user_info | Get User info | X | Edit User info | X |
+| api/user/token-check/<str:token> | Check if Token is available | X | X | X|
+| api/user/user_info/<str:pk> | Get User info | X | Edit User info | X |
 | api/user/change-password | X | X | Edit User Password | X |
 | api/user/delete-account | X | X | Delete User Account | X |
 | api/item/item-info | Get Item info | X | X | X |
@@ -103,7 +103,8 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 | api/history/chat-record | X | Search Chat Record | X | X |
 | api/history/search-record | X | Search Record | X | X |
  api/history/item-click-view/ | X | Get Clicked Items | X | X |
-| invocations | X | Find Items | X | X |
+| api/catalog/invocations | X | Search Items | X | X |
+| api/chatbot/invocations | X | Chat init | X | X |
 
 1\. user 
 
