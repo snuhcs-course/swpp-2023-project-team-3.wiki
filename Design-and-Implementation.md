@@ -405,12 +405,12 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Request (`POST`)
     ```json
         {
-            "id": number,
             "user": number,
-            "chatroom" : number,
+            "items" : String[],
+            "answer" : String,
+            "query" : String,
             "summary": string,
-            "is_deleted": boolean,
-            "timestamp": string
+            "chatroom"? : String
         }
     ```
 - Response
