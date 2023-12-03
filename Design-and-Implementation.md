@@ -317,7 +317,35 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 
 3\. history
 
-3-1\. chat
+3-1\. query history
+- Endpoint: /history/detail/\<user id\>
+- Request: `GET`
+- Response
+  - Status : `200 OK`
+
+        ```json
+        [
+        {
+            "id": number,
+            "user": number,
+            "query": string,
+            "gpt_query1": string,
+            "gpt_query2": string,
+            "gpt_query3": string,
+            "is_deleted": boolean,
+            "timestamp": Date,
+            "items": [string]
+        },
+        {
+            "id": number,
+            "user": number,
+            "summary": string,
+            "is_deleted": boolean,
+            "timestamp": Date
+        }
+        ]
+        ```
+3-2\. chat
 - Endpoint: /history/chat/\<chatroom id\>
 - Request: `GET`
 - Response
@@ -327,7 +355,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
         {
             "id": number,
             "user": number,
-            "first_query": string,
+            "summary": string,
             "is_deleted": boolean,
             "timestamp": date,
             "user_chat": [
@@ -339,60 +367,23 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
                             "answer": string,
                             "is_deleted": boolean,
                             "timestamp": date,
-                            "user_chat": number
+                            "user_chat": number,
+                            "gpt_query1": string,
+                            "gpt_query2": string,
+                            "gpt_query3": string,
                         }
                     ],
                     "query": string,
                     "is_deleted": boolean,
                     "timestamp": date,
-                    "log": string,
+                    "log": number,
                     "items": [ number ]
                 }
             ]
         }
         ```
 
-  - Status : `404 Not Found`
 
-        ```json
-        {
-            "detail": "Not found."
-        }
-        ```
-
-3-2\. query history
-- Endpoint: /history/detail/\<user id\>
-- Request: `GET`
-- Response
-  - Status : `200 OK`
-
-        ```json
-        [
-        {
-            "id": number,
-            "query": string,
-            "is_deleted": boolean,
-            "timestamp": date,
-            "user": number,
-            "items": [ number ]
-        },
-        {
-            "id": number,
-            "first_query": string,
-            "is_deleted": boolean,
-            "timestamp": date,
-            "user": number
-        }
-        ]
-        ```
-
-  - Status : `404 Not Found`
-  
-        ```json
-        {
-            "detail": "Not found."
-        }
-        ```
 
 3-3\. search item record
 - Endpoint : /history/search-item-record
@@ -407,40 +398,31 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Response
     - Status : `201 ok`
     - Status : `400 Bad Request`
-    
-3-4\. search record
-- Endpoint : /history/search-record
-- Request (`POST`)
-    ```json
-        {
-            "user" : int, 
-            "query" : string,
-            "gpt_query1" : string,
-            "gpt_query2" : string,
-            "gpt_query3" : string,
-        }
-    ```
-- Response
-    - Status : `201 ok`
-    ```json
-        {
-            "user_id" : int, 
-            "log_id":int
-        }
-    ```
-    3-5\. chat record
+
+3-4\. chat record
 - Endpoint : /history/chat-record
 - Request (`POST`)
     ```json
         {
-            "id": number;
-            "user": number;
-            "user_chat": [ChatHistoryEntity];
-            "summary": string;
-            "is_deleted": boolean;
-            "timestamp": string;
+            "id": number,
+            "user": number,
+            "chatroom" : number,
+            "summary": string,
+            "is_deleted": boolean,
+            "timestamp": string
         }
     ```
+- Response
+    - Status : `201 ok`
+    ```json
+        {
+            "chatroom_id" : int,
+        }
+    ``` 
+    - Status : `400 Bad Request`
+
+3-5\. search record
+- Endpoint : /history/search-record
 - Response
     - Status : `201 ok`
     ```json
@@ -449,6 +431,21 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
             "log_id":int
         }
     ```
+
+3-6\. item click view
+- Endpoint : /history/item-click-view\<user id\>
+- Response
+    - Status : `200 ok`
+    ```json
+        [
+            {
+                "search" : number, 
+                "item":number,
+                "similarity" : float
+            }
+        ]
+    ```
+    
 
 4\. model
 
