@@ -71,7 +71,7 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 
 *User Story*: As a user who is interested in fashion, I can see natural language keywords so that I can search for interesting items and get inspiration without using precise terminology.
 
-**Scenario**: Natural language query recommendation for easy searching. **Given** that the customer has clicked on the detail page of a specfic item and would like to see similar styles **when** they click on the GPT generated style keyword hashtag button on the bottom, **then** they are able to see similar items of that style that are searched.
+**Scenario**: Natural language query recommendation for easy searching. **Given** that the customer has clicked on the detail page of a specific item and would like to see similar styles **when** they click on the keyword hashtag buttons, which are records of other user's queries and are on the bottom, **then** they can see similar items of that keyword.
 
 
 **5.1.5 User Story 5: Managing search history**
