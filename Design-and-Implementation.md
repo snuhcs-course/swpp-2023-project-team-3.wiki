@@ -103,8 +103,9 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 | api/history/chat-record | X | Search Chat Record | X | X |
 | api/history/search-record | X | Search Record | X | X |
  api/history/item-click-view/ | X | Get Clicked Items | X | X |
+ | api/chatbot/invocations | X | Chat init | X | X |
 | api/catalog/invocations | X | Search Items | X | X |
-| api/chatbot/invocations | X | Chat init | X | X |
+
 
 1\. user 
 
@@ -448,9 +449,24 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     ```
     
 
-4\. model
+4\. chat bot
 
-4-1\. find items
+4-1\. invocations
+- Endpoint : /chatbot/invocations
+- Request (`POST`)
+    ```json
+    {
+        "user": number,
+        "chatroom": number,
+        "query": string,
+    }
+    ```
+- Response
+    - Status : `200 ok`
+
+5\. model
+
+5-1\. find items
 - Endpoint : /invocations
 - Request (`POST`)
     ```json
@@ -493,7 +509,6 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
             "Internal Server is not working."
         }
     ```
-
     
         
 
