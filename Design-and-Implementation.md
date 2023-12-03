@@ -92,13 +92,17 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 | api/user/token-check | Check if Token is available | X | X | X|
 | api/user/user_info | Get User info | X | Edit User info | X |
 | api/user/change-password | X | X | Edit User Password | X |
-| api/item/item_info | Get Item info | X | X | X |
+| api/user/delete-account | X | X | Delete User Account | X |
+| api/item/item-info | Get Item info | X | X | X |
 | api/search/catalog/ | Get Items | X | X | X |
 | api/search/chatbot/ | Get Items and gpt answer | X | X | X |
 | api/history/ | Get search history | X | X | X |
 | api/history/detail | Get chatroom or search catalog | X | X | Delete chatroom or search catalog |
-| api/history/item-search-record | X | Item Search Record | X | X |
+| api/history/chat/ | X | Save Chat | X | X |
+| api/history/search-item-record | X | Item Search Record | X | X |
+| api/history/chat-record | X | Search Chat Record | X | X |
 | api/history/search-record | X | Search Record | X | X |
+ api/history/item-click-view/ | X | Get Clicked Items | X | X |
 | invocations | X | Find Items | X | X |
 
 1\. user 
@@ -235,10 +239,37 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
             "token": string
         }
         ```
+1-7\. delete account
+- Endpoint : /user/delete-account
+- Request (`post`)
+    ```json
+        header {
+            Authorization : "Token YOUR_TOKEN_GOES_HERE"
+        }
+
+        body{
+            "user_id" : number
+        }
+    ```
+- Response
+    - Status : `200 ok`
+    - Status : `400_BAD_REQUEST`
+        ```json
+        {
+            "error": string
+        }
+        ```
+    - Status : `405_BAD_REQUEST`
+        ```json
+        {
+            "error": "Invalid request method"
+        }
+        ```
+    
 2\. item
 
 2-1\. item_info
-- Endpoint: /item/item_info/\<item id\>
+- Endpoint: /item/item-info/\<item id\>
 - Request (`GET`)
 - Response
   - Status : `200 ok`
@@ -246,14 +277,13 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
         ```json
         {
             "id": number,
-            "chat_query_history": List,
             "search_query_istory": List,
             "name": string,
             "description": string,
             "price": decimal string,
             "image_url": List(url),
             "order_url": url,
-            "gender": "F" | "M",
+            "gender": "F" | "M" | "U",
             "material": List(string),
             "color": List(string),
             "brand": {
@@ -364,8 +394,8 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
         }
         ```
 
-3-3\. item search record
-- Endpoint : /history/item-search-record
+3-3\. search item record
+- Endpoint : /history/search-item-record
 - Request (`POST`)
     ```json
         {
@@ -388,6 +418,27 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
             "gpt_query1" : string,
             "gpt_query2" : string,
             "gpt_query3" : string,
+        }
+    ```
+- Response
+    - Status : `201 ok`
+    ```json
+        {
+            "user_id" : int, 
+            "log_id":int
+        }
+    ```
+    3-5\. chat record
+- Endpoint : /history/chat-record
+- Request (`POST`)
+    ```json
+        {
+            "id": number;
+            "user": number;
+            "user_chat": [ChatHistoryEntity];
+            "summary": string;
+            "is_deleted": boolean;
+            "timestamp": string;
         }
     ```
 - Response
