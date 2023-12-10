@@ -509,12 +509,11 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
         
 
 # ML/DL model Details
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/keyfeatures.png?raw=true)
 #### 1. Search Engine
-![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/searchEngine.png?raw=true)
 
-The user can search with abstract everyday natural language, be it 'back to school look' or 'Y2K style'. Then behind the scene, GPT converts this into directly queriable keywords that are more technically fashion-oriented and totally unambiguous, such as 'black velvet' and 'patterned wide-leg jeans'. The converted fashion terms are fed into OpenSearch, which computes their embedding and retrieves the most relevant clothing items in the database, based on the text-image aligned embedding space pre-computed by our FashionCLIP model.
+The user can search with abstract everyday natural language, be it 'back to school look' or 'Y2K style'. Then behind the scene, GPT converts this into directly queriable keywords that are more technically fashion-oriented and totally unambiguous, such as 'black velvet' and 'patterned wide-leg jeans'. Then we compute the text embeddings of converted fashion items, after which the most relevant clothing items in the database are retrieved, based on the text-image aligned embedding space pre-computed by our FashionCLIP model.
 #### 2. Chatbot Search 
-![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/chatbot.png?raw=true)
 
 To enhance user experience, Triot offers chatbot search as well. Users can switch between search bar mode and chatbot mode with the toggle button located in the home. Some of the key differences between using a chatbot and a search bar is that the former enables conversational search. That is, the previous query inputs are stored in 'memory' and users can gradually direct their conversation to get more accurate search inputs.
 
@@ -528,7 +527,7 @@ Below is an example of formatted prompt we feed into our GPT model.
 Prompt after formatting:
 System: 
             You are a helpful and friendly chatbot designed to help humans with shopping the fashion items they want.
-            The human will talk to you to in the hope that you will suggest detailed and concrete fashion items that suits his/her needs.
+            The human will talk to you in the hope that you will suggest detailed and concrete fashion items that suits his/her needs.
             Your output should be of a json format as follows.
             
 System: The output should be a markdown code snippet formatted in the following schema, including the leading and trailing "```json" and "```":
@@ -537,20 +536,27 @@ System: The output should be a markdown code snippet formatted in the following 
 {
         "answer": string  // Answer to the human's question. This is the only part that will be visible to the human.
         "summary": string  // A short phrase that can encapsulate what the human wants
-        "fashion_items": list  // list of fashion items generated in your answer above to the human. separated by commas, surrounded with brackets
+        "fashion_items": list  // list of fashion items generated in your answer above to the human. separated by commas, surrounded with brackets.
 }
 ```
 System: 
-            Don't suggest fashion item types outside of coats, denims, dresses, jackets, knitwear, skirt, tops and trousers.
+            Never give an answer if the user asks you questions other than Fashion domain!
             Your output should always be of a json format with the three keys "answer", "summary" and "fashion_items" as specified below, no matter the human input.
             Do not output anything other than the specified json markdown snippet code.
             You must output following the specified json format.
-        
-Human: What should I wear for my birthday? Give me some recommendations
-AI: 
-
+            The fashion item suggestions you give to the user:
+            - will be used to search our fashion database (Farfetch).
+            - Our Farfetch dataset only includes women's fashion items in the following categories: coats, denims, dresses, jackets, knitwear, skirts, tops, or trousers.
+            - Prioritize general and relatable fashion items available on Farfetch; avoid specific brand names.
+            - Exclude items that do not exist on Farfetch, fall outside the specified categories, or are not women's clothing for user relevance.
+            - The goal is to provide practical and relevant fashion suggestions 
+Human: Im going out on a date with my boyfriend, what should i wear
+AI:
 > Finished chain.
 ````
+```bash
+AI: {"answer": "For a date, you might want to consider wearing a floral midi dress, a denim jacket, and ankle boots.", "summary": "date with a boyfriend", "fashion_items": ["floral midi dress", "denim jacket", "ankle boots"]}
+```
 #### 3. ML Dataset
 We use data crawled from [FarFetch](farfetch.com) as the dataset. They are displayed as shoppable items in our shopping catalogue, and in turn used at inference time with FashionCLIP as well.
 
@@ -569,43 +575,63 @@ The corresponding row in file dresses_description.csv is:
 ## GPT response example
 We have conducted both quantitative and qualitative comparison between natural language query examples and their GPT-refined counterparts.
 
-Below shows the prompt we fed into our GPT `text-davinci-003` model, the query and its corresponding output.
+Below shows the prompt we fed into our GPT `gpt-3.5-turbo-instruct` model, the query and its corresponding output.
 
 ```python
-query = "dark academia"
-prompt = '''
-        [SYSTEM]: Develop upon user's input query and output relevant but more detailed, concrete and diverse fashion items.
-        Do not output anything other than the list of fashion items.
-        Depending on context, limit your output fashion item types within coats, denims, dresses, jackets, knitwear, skirt, tops and trousers.
-        [SYSTEM]: If user query is a specific fashion item, you should return fashion items of the same type.
-        [SYSTEM]: If user query is abstract, you outputs should encapsulate the essense and the style of the query.
-        [SYSTEM]: If user query is totally fashion-irrelevant, you should still return fashion items while trying hard to relate to the query.
-        [SYSTEM]: Even when the user query is impossible to understand, you should still output a list of fashion items at the expense of relevance to query.
-        [USER]: Timeless elegance in fashion
-        [ASSISTANT]: Timeless Trench Coat, Structured Denim Jacket, Floral Print Midi Dress, Oversized Cashmere Knit Sweater, Pleated Hobble Skirt, Embellished Chiffon Blouse
-        [USER]: Striped T-shirt
-        [ASSISTANT]: striped short-sleeved T-shirt, striped long sleeve top, striped long-sleeved cropped T-shirt
-        Your output must be only a list of fashion items related to users query separated by commas, each more than 4 words and less than 70 tokens.
-        Don't say unnecessary things like "Sorry, I don't understand.".
-        ''' \
-        f"[USER]: {query}" \
-        "[ASSISTANT]:"
+prompt = '''[SYSTEM]: Your model is tasked with two primary goals: Classification and Fashion Translation.
 
-response = openai.Completion.create(
-                model="text-davinci-003",
-                prompt=prompt,
-                max_tokens=50,
-                temperature=1,
-                n=1
-                )
-print(response.choices[0].text.strip())
+1. Classification:
+    - Determine whether the user input is fashion-relevant.
+    - Output 1 for explicit fashion queries and also for seemingly abstract words that can be translated into fashion items; otherwise, output 0.
+    - Precision in classification is crucial for meaningful responses.
+
+2. Fashion Translation:
+    - Translate the user input into a list of fashion items if the classification result is 1.
+    - Include similar items for specific fashion mentions.
+    - For abstract queries, capture the essence and style realistically.
+    - Ensure the list reflects current fashion trends from Farfetch and is free from overly imaginative items.
+    Important Note:
+        - The generated list will be used to search our fashion database (Farfetch).
+        - Our Farfetch dataset only includes women's fashion items in the following categories: coats, denims, dresses, jackets, knitwear, skirts, tops, or trousers.
+        - Prioritize general and relatable fashion items available on Farfetch; avoid specific brand names.
+        - Exclude items that do not exist on Farfetch, fall outside the specified categories, or are not women's clothing for user relevance.
+        - The goal is to provide practical and relevant fashion suggestions aligned with Farfetchs inventory, enhancing the user's fashion experience.
+
+Output Format:
+    - Response format: [Classification Result], Fashion Item 1, Fashion Item 2, ...
+    - Classification Result: 1 for fashion-relevant, 0 for not.
+    - Each fashion item should be descriptive (more than 4 words, less than 70 tokens).
+    - Adhering strictly to this format is vital for clarity and consistency.
+
+Avoid Unnecessary Information:
+    - Exclude phrases like 'Sorry, I don't understand.'
+    - Keep the response focused on fashion-related content.
+
+Examples:
+
+[USER]: Timeless elegance in fashion
+[ASSISTANT]: 1, Timeless Trench Coat, Structured Denim Jacket, Floral Print Midi Dress, Oversized Cashmere Knit Sweater, Pleated Hobble Skirt, Embellished Chiffon Blouse
+
+[USER]: Striped T-shirt
+[ASSISTANT]: 1, Striped Short-Sleeved T-shirt, Striped Long Sleeve Top, Striped Long-Sleeved Cropped T-shirt
+
+[USER]: Astronomy and celestial phenomena
+[ASSISTANT]: 0
+
+[USER]: Taylor Swift
+[ASSISTANT]: 1, Textured Silver Sequin Dress, Mesh Ruffles Frill Blouse, Distressed Skinny Denim Jeans, Layered Tulle Textured Skirts
+
+Ensure precise classification and offer practical fashion suggestions to enhance the user's experience with the fashion database.
+'''
+query = "dark academia"
+print(gpt.get_response(query).choices[0].text.strip())
 ```
 ```bash
 Houndstooth Cashmere Jacket, Textured Tweed Blazer, Herringbone Wool Blazer, Tan Wide Leg Trousers, Burgundy Polo Neck Jumper, Tartan Check Skirt.
 ```
 ## Comparison between original and GPT-refined queries
 ### Quantitative Approach
-Likewise, for the list of example queries of three categories&mdash;`abstract.txt`, `nonabstract.txt`, `random.txt`&mdash;we have generated their corresponding GPT-refined queries for comparison. Each category is made up of 50 queries.
+Likewise, for the list of example queries of two categories&mdash;`abstract.txt`, `nonabstract.txt`&mdash;we have generated their corresponding GPT-refined queries for comparison. Each category is made up of 50 queries.
 ```
 # abstract.txt
 "Timeless elegance in fashion"
@@ -613,100 +639,40 @@ Likewise, for the list of example queries of three categories&mdash;`abstract.tx
 # nonabstract.txt
 "Black leather biker jacket"
 ...
-# random.txt
-"Best hiking trails in the Rockies"
-...
 ```
 For each query, GPT returns a list of around 6 to 7 relevant fashion items.
 ```
-# gpt-davinci-abstract.txt
+# gpt-3.5-turbo-instruct-abstract.txt
 1: Timeless Trench Coat, Structured Denim Jacket, Floral Print Midi Dress, Oversized Cashmere Knit Sweater, Pleated Hobble Skirt, Embellished Chiffon Blouse
 ...
-# gpt-davinci-nonabstract.txt
+# gpt-3.5-turbo-instruct-nonabstract.txt
 1: Black Leather Motorcycle Jacket, Slim-Fit Black Leather Biker Jacket, Quilted Leather Biker Jacket, Double Buckle Leather Biker Jacket, Cropped Leather Biker Jacket.
 ...
-# gpt-davinci-random.txt
-1: Oversize Weatherproof Down Jacket, Stretchy Rugged Denim Jeans, Hiking High Ankle Boots, Sleeveless Fleece Vest, Lightweight Jogger Pants, Breathable Quick-dry T-shirt
 ```
 Then we compute `top_five_similarity` for each queries.
 ```python
-def get_similarity(query):
+def get_top_five_similarity(query):
     # Encode the query text to get a text embedding
-    text_embedding = fclip.encode_text([query], 32)[0]
-
-    # Compute similarities between the text embedding and image embeddings
+    text_embedding = encode_text(query)
+    
+    item_df, image_embeddings = load_imgVector()
+    image_embeddings = image_embeddings/np.linalg.norm(image_embeddings, ord=2, axis=-1, keepdims=True)
+    text_embedding = text_embedding/np.linalg.norm(text_embedding, ord=2, axis=-1, keepdims=True)
+    
     similarities = np.dot(text_embedding, image_embeddings.T)
 
-    # Get the indices of the objects sorted by similarity
-    sorted_indices = np.argsort(similarities)[::-1]
+    id_sim_set = item_df[["id"]]
+    id_sim_set = id_sim_set.assign(sim=similarities[0])
 
-    top_five_similarity = np.mean(similarities[sorted_indices][:5])
+    id_sim_set.sort_values(by='sim', ascending=False, ignore_index=True, inplace=True)
+    
+    return np.array(id_sim_set["sim"][:5]).mean()
 ```
-```python
-summary_df[['Top Five Similarity']]
-```
-<div>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Query Type</th>
-      <th>Top Five Similarity</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>Abstract</td>
-      <td>0.251883</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>Non-Abstract</td>
-      <td>0.308168</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>Random</td>
-      <td>0.158722</td>
-    </tr>
-  </tbody>
-</table>
-</div>
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/abstract_top_five_sim.jpg?raw=true)
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/nonabstract_top_five_sim.jpg?raw=true)
 
-```python
-davinci_summary_df[['Top Five Similarity']]
-```
-<div>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Query Type</th>
-      <th>Top Five Similarity</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>Abstract</td>
-      <td>0.320146</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>Non-Abstract</td>
-      <td>0.311109</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>Random</td>
-      <td>0.308157</td>
-    </tr>
-  </tbody>
-</table>
-</div>
 
-We can observe that GPT-refining is effective in making queries more concrete and fashion-relevant especially for the case of abstract and random queries. The gain in `Top Five Similarity` metric is 27%, 0.95%, and 94% for `Abstract`, `Non-Abstract`, and `Random` categories, respectively.
+We can observe that GPT-refining is effective in making queries more concrete and fashion-relevant especially for the case of abstract queries.
 
 # Testing Plan
 For testing, we decided to use BDD(Behavior-Driven-Design). 
@@ -780,46 +746,128 @@ Every component and module should be tested. In each sprint, we would test imple
 | --- | --- | --- | --- |
 | TOTAL | 235 | 14 | 94% |
 
-
     
 
 ### Frontend testing for React Native
- * A comprehensive testing plan for the React Native front-end will be established using a combination of **Jest** and **Detox**.
- * **Jest** will serve as the primary framework for unit testing, providing a robust and efficient environment for testing individual components, functions, and modules. It will ensure code reliability, facilitate test-driven development, and promote the detection of regression issues during development. 
- * **Detox**  will be employed for end-to-end testing to simulate real user interactions and scenarios, focusing on the verification of application functionality across various devices and platforms. 
- * This combination of Jest and Detox will enable us to maintain code quality, identify and address potential bugs, and deliver a resilient and user-friendly front-end that meets the highest standards of performance and functionality. 
+ * A comprehensive testing plan for the React Native front-end will be established using **Jest**.
+ * **Jest** will serve as the primary framework for unit testing, providing a robust and efficient environment for testing individual components, functions, and modules. It will ensure code reliability, facilitate test-driven development, and promote the detection of regression issues during development.  
+ * Jest will enable us to maintain code quality, identify and address potential bugs, and deliver a resilient and user-friendly front-end that meets the highest standards of performance and functionality. 
  * An example of the testing code is below. 
 
 ```javascript
-const { device, expect, element, by } = require('detox');
-import { init, installApp, cleanup } from 'detox';
+import React from 'react';
+import {render, screen, fireEvent} from '@testing-library/react-native';
+import {NavigationContainer} from '@react-navigation/native';
+import SignUpScreen from '../src/screens/UnAuthenticated/SignUpScreen';
 
-beforeAll(async () => {
-  await init();
-  await installApp();
-});
+const user = {
+  Email: 'test@email.com',
+  Username: 'testUser',
+  Password: 'testPassword',
+};
+jest.mock('react-native/Libraries/Alert/Alert', () => ({
+  alert: jest.fn(),
+}));
 
-describe('Login Screen', () => {
-  // Common setup using beforeEach or beforeAll can be defined here
+describe('SignUp success', () => {
+  jest.useFakeTimers();
+  it('snap shot', () => {
+    render(
+      <NavigationContainer>
+        <SignUpScreen />
+      </NavigationContainer>,
+    );
+    const json = screen.toJSON();
+    expect(json).toMatchSnapshot();
+  });
 
-  it('should allow the user to log in', async () => {
-    // Any required setup code can be added here
+  it('headers correctly', () => {
+    const {getByText} = render(
+      <NavigationContainer>
+        <SignUpScreen />
+      </NavigationContainer>,
+    );
+    const header = getByText('Create an Account');
+    expect(header).toBeDefined();
+  });
 
-    await device.launchApp();
+  it('submits form', () => {
+    const {getAllByText, getByText} = render(
+      <NavigationContainer>
+        <SignUpScreen />
+      </NavigationContainer>,
+    );
+    const email = getAllByText('Email')[0];
+    const username = getAllByText('Username')[0];
+    const password = getAllByText('Password')[0];
+    const confirm_password = getAllByText('Confirm Password')[0];
+    fireEvent.changeText(email, user.Email);
+    fireEvent.changeText(username, user.Username);
+    fireEvent.changeText(password, user.Password);
+    fireEvent.changeText(confirm_password, user.Password);
 
-    await element(by.id('usernameInput')).typeText('testuser');
-    await element(by.id('passwordInput')).typeText('testpassword');
-    await element(by.id('signInButton')).tap();
-
-    // Assertions to verify expected behavior can be added here
-    await expect(element(by.text('Welcome'))).toBeVisible();
+    const onSubmit = getByText('Create Account');
+    expect(onSubmit).toBeDefined();
+    expect(email).toBeDefined();
+    expect(username).toBeDefined();
+    expect(password).toBeDefined();
+    expect(confirm_password).toBeDefined();
   });
 });
-
-afterAll(async () => {
-  await cleanup();
-});
 ```
+
+#### Coverage Information
+|File    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
+| --- | --- | --- | --- | --- | --- | 
+| All files                   |   43.11 |    33.33 |   30.62 |   43.09 |                   |
+| TryOt                      |     100 |      100 |     100 |     100 |                   |
+|  App.tsx                   |     100 |      100 |     100 |     100 |                  | 
+| TryOt/src/components       |   35.71 |    31.57 |   22.22 |   35.71 |    |               
+|  BasicTextInput.tsx        |     100 |      100 |     100 |     100 |              |     
+|  BlackBasicButton.tsx      |     100 |       50 |     100 |     100 | 18        |        
+|  CatalogItem.tsx           |   33.33 |      100 |       0 |   33.33 | 13-19     |        
+|  ChatBubble.tsx            |    5.26 |        0 |       0 |    5.26 | 19-64         |    
+|  DismissKeyboardView.tsx   |     100 |      100 |     100 |     100 |      |             
+|  HashtagChip.tsx           |   66.66 |      100 |       0 |   66.66 | 11        |        
+|  ImageGridItem.tsx         |   33.33 |      100 |       0 |   33.33 | 13-19  |           
+|  LoadingAndError.tsx       |      50 |       50 |     100 |      50 | 20-21,26 |         
+|  QueryRefineModal.tsx      |      40 |      100 |      25 |      40 | 26-28,32-33,55    |
+|  RefinedQuery.tsx          |      20 |      100 |       0 |      20 | 18-30             |
+|  TextLikeButton.tsx        |     100 |      100 |     100 |     100 |                   |
+| TryOt/src/constants        |     100 |       50 |     100 |     100 |                   |
+|  design.ts                 |     100 |      100 |     100 |     100 |                   |
+|  dev.ts                    |     100 |       50 |     100 |     100 | 1                 |
+|  queryPlaceholders.ts      |     100 |      100 |     100 |     100 |        |           
+| TryOt/src/navigation       |   40.42 |     8.82 |   35.71 |   39.13 |      |             
+|  AppNavigator.tsx          |   81.25 |       75 |     100 |      80 | 25-29  |           
+|  AuthenticatedStack.tsx    |   10.71 |        0 |       0 |   10.71 | 31-101 |           
+| UnauthenticatedStack.tsx  |     100 |      100 |     100 |     100 |        |           
+| ...uthenticated/HistoryTab |    62.5 |       50 |   58.33 |      60 |          |         
+|  HistoryScreen.tsx         |   63.33 |       50 |   63.63 |   60.71 | 40-46,52,69-89    |
+|  HistoryTab.tsx            |      50 |      100 |       0 |      50 | 19                |
+| ...d/HistoryTab/components |   63.63 |      100 |   33.33 |      70 |     |              
+|  HistoryCell.tsx           |      50 |      100 |       0 |      50 | 12                |
+|  HistoryTabScreen.tsx      |   66.66 |      100 |      40 |      75 | 43-46 |             
+| ...s/Authenticated/HomeTab |   49.36 |    26.08 |   26.92 |      50 |    |               
+|  CatalogScreen.tsx         |   62.85 |       50 |   36.84 |   64.17 | ...42-144,160-197 |
+|  ChatScreen.tsx            |   52.77 |       50 |   35.71 |   52.94 | ...6,75-79,87-115  |
+|  HomeScreen.tsx            |      65 |       25 |   33.33 |   68.42 | 22,25-30,78-79    |
+|  ItemDetailScreen.tsx      |    6.66 |        0 |       0 |    6.66 | 29-114     |       
+| ...Authenticated/MyPageTab |    3.03 |        0 |       0 |    3.15 |             |      
+|  ChangePasswordScreen.tsx  |       2 |        0 |       0 |    2.04 | 17-87   |          
+|  MyPageScreen.tsx          |    2.12 |        0 |       0 |    2.27 | 25-141        |    
+|  MyPageTab.tsx             |      50 |      100 |       0 |      50 | 17                |
+| ...screens/Unauthenticated |   76.34 |    71.11 |   84.61 |   76.34 |       |            
+|  LoginScreen.tsx           |   73.52 |       75 |   83.33 |   73.52 | ...34,37,46-53,68 |
+|  SignUpScreen.tsx          |   77.96 |       68 |   85.71 |   77.96 | 59-78,106-107,122 |
+| TryOt/src/slices           |   13.33 |      100 |      25 |   13.33 |                   |
+|  user.ts                   |   13.33 |      100 |      25 |   13.33 | 25-42             |
+| TryOt/src/store            |     100 |      100 |     100 |     100 |                   |
+|  index.ts                  |     100 |      100 |     100 |     100 |                   |
+|  reducer.ts                |     100 |      100 |     100 |     100 |                  | 
+| TryOt/src/util             |   21.73 |    28.57 |      20 |   18.18 |       |            
+|  tryAxios.ts               |   71.42 |      100 |     100 |   66.66 | 25-27             |
+
 
 ## Integration 
 * All user stories should be covered.
