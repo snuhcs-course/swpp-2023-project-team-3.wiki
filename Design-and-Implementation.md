@@ -555,7 +555,7 @@ AI:
 > Finished chain.
 ````
 ```bash
-AI: {"answer": "For a date, you might want to consider wearing a floral midi dress, a denim jacket, and ankle boots.", "summary": null, "fashion_items": ["floral midi dress", "denim jacket", "ankle boots"]}
+AI: {"answer": "For a date, you might want to consider wearing a floral midi dress, a denim jacket, and ankle boots.", "summary": "date with a boyfriend", "fashion_items": ["floral midi dress", "denim jacket", "ankle boots"]}
 ```
 #### 3. ML Dataset
 We use data crawled from [FarFetch](farfetch.com) as the dataset. They are displayed as shoppable items in our shopping catalogue, and in turn used at inference time with FashionCLIP as well.
