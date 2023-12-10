@@ -734,48 +734,140 @@ Every component and module should be tested. In each sprint, we would test imple
 - Save Search Item: Calls test_saveSearch to save a search record, creates an item instance, sends a POST request to save search item records, validates the response status code (201).
 
 #### Coverage Information
-* In average, 65% is covered.
-
+| Name | Stmts | Miss | Cover |
+| --- | --- | --- | --- |
+| search/admin.py | 8 | 0 | 100% |
+| search/apps.py | 4 | 0 | 100% |
+| search/models.py | 42 | 1 | 98% |
+| search/serializers.py | 37 | 0 | 100% |
+| search/tests.py | 55 | 0 | 100% |
+| search/urls.py | 3 | 0 | 100% |
+| search/views.py | 86 | 13 | 85% |
+| --- | --- | --- | --- |
+| TOTAL | 235 | 14 | 94% |
 
     
 
 ### Frontend testing for React Native
- * A comprehensive testing plan for the React Native front-end will be established using a combination of **Jest** and **Detox**.
- * **Jest** will serve as the primary framework for unit testing, providing a robust and efficient environment for testing individual components, functions, and modules. It will ensure code reliability, facilitate test-driven development, and promote the detection of regression issues during development. 
- * **Detox**  will be employed for end-to-end testing to simulate real user interactions and scenarios, focusing on the verification of application functionality across various devices and platforms. 
- * This combination of Jest and Detox will enable us to maintain code quality, identify and address potential bugs, and deliver a resilient and user-friendly front-end that meets the highest standards of performance and functionality. 
+ * A comprehensive testing plan for the React Native front-end will be established using **Jest**.
+ * **Jest** will serve as the primary framework for unit testing, providing a robust and efficient environment for testing individual components, functions, and modules. It will ensure code reliability, facilitate test-driven development, and promote the detection of regression issues during development.  
+ * Jest will enable us to maintain code quality, identify and address potential bugs, and deliver a resilient and user-friendly front-end that meets the highest standards of performance and functionality. 
  * An example of the testing code is below. 
 
 ```javascript
-const { device, expect, element, by } = require('detox');
-import { init, installApp, cleanup } from 'detox';
+import React from 'react';
+import {render, screen, fireEvent} from '@testing-library/react-native';
+import {NavigationContainer} from '@react-navigation/native';
+import SignUpScreen from '../src/screens/UnAuthenticated/SignUpScreen';
 
-beforeAll(async () => {
-  await init();
-  await installApp();
-});
+const user = {
+  Email: 'test@email.com',
+  Username: 'testUser',
+  Password: 'testPassword',
+};
+jest.mock('react-native/Libraries/Alert/Alert', () => ({
+  alert: jest.fn(),
+}));
 
-describe('Login Screen', () => {
-  // Common setup using beforeEach or beforeAll can be defined here
+describe('SignUp success', () => {
+  jest.useFakeTimers();
+  it('snap shot', () => {
+    render(
+      <NavigationContainer>
+        <SignUpScreen />
+      </NavigationContainer>,
+    );
+    const json = screen.toJSON();
+    expect(json).toMatchSnapshot();
+  });
 
-  it('should allow the user to log in', async () => {
-    // Any required setup code can be added here
+  it('headers correctly', () => {
+    const {getByText} = render(
+      <NavigationContainer>
+        <SignUpScreen />
+      </NavigationContainer>,
+    );
+    const header = getByText('Create an Account');
+    expect(header).toBeDefined();
+  });
 
-    await device.launchApp();
+  it('submits form', () => {
+    const {getAllByText, getByText} = render(
+      <NavigationContainer>
+        <SignUpScreen />
+      </NavigationContainer>,
+    );
+    const email = getAllByText('Email')[0];
+    const username = getAllByText('Username')[0];
+    const password = getAllByText('Password')[0];
+    const confirm_password = getAllByText('Confirm Password')[0];
+    fireEvent.changeText(email, user.Email);
+    fireEvent.changeText(username, user.Username);
+    fireEvent.changeText(password, user.Password);
+    fireEvent.changeText(confirm_password, user.Password);
 
-    await element(by.id('usernameInput')).typeText('testuser');
-    await element(by.id('passwordInput')).typeText('testpassword');
-    await element(by.id('signInButton')).tap();
-
-    // Assertions to verify expected behavior can be added here
-    await expect(element(by.text('Welcome'))).toBeVisible();
+    const onSubmit = getByText('Create Account');
+    expect(onSubmit).toBeDefined();
+    expect(email).toBeDefined();
+    expect(username).toBeDefined();
+    expect(password).toBeDefined();
+    expect(confirm_password).toBeDefined();
   });
 });
-
-afterAll(async () => {
-  await cleanup();
-});
 ```
+
+#### Coverage Information
+|File    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
+| --- | --- | --- | --- | --- | --- | 
+| All files                   |   43.11 |    33.33 |   30.62 |   43.09 |                   |
+| TryOt                      |     100 |      100 |     100 |     100 |                   |
+|  App.tsx                   |     100 |      100 |     100 |     100 |                  | 
+| TryOt/src/components       |   35.71 |    31.57 |   22.22 |   35.71 |    |               
+|  BasicTextInput.tsx        |     100 |      100 |     100 |     100 |              |     
+|  BlackBasicButton.tsx      |     100 |       50 |     100 |     100 | 18        |        
+|  CatalogItem.tsx           |   33.33 |      100 |       0 |   33.33 | 13-19     |        
+|  ChatBubble.tsx            |    5.26 |        0 |       0 |    5.26 | 19-64         |    
+|  DismissKeyboardView.tsx   |     100 |      100 |     100 |     100 |      |             
+|  HashtagChip.tsx           |   66.66 |      100 |       0 |   66.66 | 11        |        
+|  ImageGridItem.tsx         |   33.33 |      100 |       0 |   33.33 | 13-19  |           
+|  LoadingAndError.tsx       |      50 |       50 |     100 |      50 | 20-21,26 |         
+|  QueryRefineModal.tsx      |      40 |      100 |      25 |      40 | 26-28,32-33,55    |
+|  RefinedQuery.tsx          |      20 |      100 |       0 |      20 | 18-30             |
+|  TextLikeButton.tsx        |     100 |      100 |     100 |     100 |                   |
+| TryOt/src/constants        |     100 |       50 |     100 |     100 |                   |
+|  design.ts                 |     100 |      100 |     100 |     100 |                   |
+|  dev.ts                    |     100 |       50 |     100 |     100 | 1                 |
+|  queryPlaceholders.ts      |     100 |      100 |     100 |     100 |        |           
+| TryOt/src/navigation       |   40.42 |     8.82 |   35.71 |   39.13 |      |             
+|  AppNavigator.tsx          |   81.25 |       75 |     100 |      80 | 25-29  |           
+|  AuthenticatedStack.tsx    |   10.71 |        0 |       0 |   10.71 | 31-101 |           
+| UnauthenticatedStack.tsx  |     100 |      100 |     100 |     100 |        |           
+| ...uthenticated/HistoryTab |    62.5 |       50 |   58.33 |      60 |          |         
+|  HistoryScreen.tsx         |   63.33 |       50 |   63.63 |   60.71 | 40-46,52,69-89    |
+|  HistoryTab.tsx            |      50 |      100 |       0 |      50 | 19                |
+| ...d/HistoryTab/components |   63.63 |      100 |   33.33 |      70 |     |              
+|  HistoryCell.tsx           |      50 |      100 |       0 |      50 | 12                |
+|  HistoryTabScreen.tsx      |   66.66 |      100 |      40 |      75 | 43-46 |             
+| ...s/Authenticated/HomeTab |   49.36 |    26.08 |   26.92 |      50 |    |               
+|  CatalogScreen.tsx         |   62.85 |       50 |   36.84 |   64.17 | ...42-144,160-197 |
+|  ChatScreen.tsx            |   52.77 |       50 |   35.71 |   52.94 | ...6,75-79,87-115  |
+|  HomeScreen.tsx            |      65 |       25 |   33.33 |   68.42 | 22,25-30,78-79    |
+|  ItemDetailScreen.tsx      |    6.66 |        0 |       0 |    6.66 | 29-114     |       
+| ...Authenticated/MyPageTab |    3.03 |        0 |       0 |    3.15 |             |      
+|  ChangePasswordScreen.tsx  |       2 |        0 |       0 |    2.04 | 17-87   |          
+|  MyPageScreen.tsx          |    2.12 |        0 |       0 |    2.27 | 25-141        |    
+|  MyPageTab.tsx             |      50 |      100 |       0 |      50 | 17                |
+| ...screens/Unauthenticated |   76.34 |    71.11 |   84.61 |   76.34 |       |            
+|  LoginScreen.tsx           |   73.52 |       75 |   83.33 |   73.52 | ...34,37,46-53,68 |
+|  SignUpScreen.tsx          |   77.96 |       68 |   85.71 |   77.96 | 59-78,106-107,122 |
+| TryOt/src/slices           |   13.33 |      100 |      25 |   13.33 |                   |
+|  user.ts                   |   13.33 |      100 |      25 |   13.33 | 25-42             |
+| TryOt/src/store            |     100 |      100 |     100 |     100 |                   |
+|  index.ts                  |     100 |      100 |     100 |     100 |                   |
+|  reducer.ts                |     100 |      100 |     100 |     100 |                  | 
+| TryOt/src/util             |   21.73 |    28.57 |      20 |   18.18 |       |            
+|  tryAxios.ts               |   71.42 |      100 |     100 |   66.66 | 25-27             |
+
 
 ## Integration 
 * All user stories should be covered.
