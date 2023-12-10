@@ -121,7 +121,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     ```
 - Response
     - Status : `200 ok`
-        ```json
+        ```TypeScript
         {
             "id": number,
             "username": string,
@@ -136,7 +136,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 1-2\. login
 - Endpoint : /user/login
 - Request (`POST`)
-    ```json
+    ```TypeScript
     {
    	    "username": string,
 	    "password" : string
@@ -144,7 +144,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     ```
 - Response
     - Status : `200 ok`
-        ```json
+        ```TypeScript
         {
             "id": number,
             "username": string,
@@ -159,14 +159,14 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 1-3\. logout
 - Endpoint : /user/logout
 - Request (`POST`)
-    ```json
+    ```TypeScript
        header {
-            Authorization : "Token YOUR_TOKEN_GOES_HERE"
+            "Authorization" : "Token YOUR_TOKEN_GOES_HERE"
         }
     ```
 - Response
     - Status : `200 ok`
-        ```json
+        ```TypeScript
         {
             "message": "Successfully logged out."
         }
@@ -177,7 +177,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Request (`GET`)
 - Response
     - Status : `200 ok`
-        ```json
+        ```TypeScript
         {
             "id": number,
             "username": string,
@@ -193,7 +193,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Request (`GET`)
 - Response
     - Status : `200 ok`
-        ```json
+        ```TypeScript
         {
             "id": number,
             "username": string,
@@ -206,9 +206,9 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 1-6\. change password
 - Endpoint : /user/change-password
 - Request (`put`)
-    ```json
+    ```TypeScript
         header {
-            Authorization : "Token YOUR_TOKEN_GOES_HERE"
+            "Authorization" : "Token YOUR_TOKEN_GOES_HERE"
         }
 
         body{
@@ -219,7 +219,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     ```
 - Response
     - Status : `400_BAD_REQUEST`
-        ```json
+        ```TypeScript
         {
             "old_password": {
                 "old_password": "Old password is not correct"
@@ -227,7 +227,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
         }
         ```
     - Status : `200 ok`
-        ```json
+        ```TypeScript
         {
             "id": number,
             "username": string,
@@ -241,7 +241,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 1-7\. delete account
 - Endpoint : /user/delete-account
 - Request (`post`)
-    ```json
+    ```TypeScript
         header {
             Authorization : "Token YOUR_TOKEN_GOES_HERE"
         }
@@ -253,13 +253,13 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Response
     - Status : `200 ok`
     - Status : `400_BAD_REQUEST`
-        ```json
+        ```TypeScript
         {
             "error": string
         }
         ```
     - Status : `405_BAD_REQUEST`
-        ```json
+        ```TypeScript
         {
             "error": "Invalid request method"
         }
@@ -272,8 +272,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Request (`GET`)
 - Response
   - Status : `200 ok`
-
-        ```json
+        ```TypeScript
         {
             "id": number,
             "search_query_istory": List,
@@ -307,8 +306,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
         }
         ```
   - Status : `404 Not Found`
-
-        ```json
+        ```TypeScript
         {
             "detail": "Not found."
         }
@@ -321,8 +319,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Request: `GET`
 - Response
   - Status : `200 OK`
-
-        ```json
+        ```TypeScript
         [
         {
             "id": number,
@@ -349,8 +346,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Request: `GET`
 - Response
   - Status : `200 OK`
-
-        ```json
+        ```TypeScript
         {
             "id": number,
             "user": number,
@@ -387,7 +383,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 3-3\. search item record
 - Endpoint : /history/search-item-record
 - Request (`POST`)
-    ```json
+    ```TypeScript
         {
             "item": int,
             "search": int,
@@ -401,7 +397,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 3-4\. chat record
 - Endpoint : /history/chat-record
 - Request (`POST`)
-    ```json
+    ```TypeScript
         {
             "user": number,
             "items" : String[],
@@ -413,7 +409,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     ```
 - Response
     - Status : `201 ok`
-    ```json
+    ```TypeScript
         {
             "chatroom_id" : int,
         }
@@ -424,7 +420,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Endpoint : /history/search-record
 - Response
     - Status : `201 ok`
-    ```json
+    ```TypeScript
         {
             "user_id" : int, 
             "log_id":int
@@ -435,7 +431,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Endpoint : /history/item-click-view\<user id\>
 - Response
     - Status : `200 ok`
-    ```json
+    ```TypeScript
         [
             {
                 "search" : number, 
@@ -446,12 +442,12 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     ```
     
 
-4\. chat bot
+4\. Model
 
-4-1\. invocations
+4-1\. chat bot
 - Endpoint : /chatbot/invocations
 - Request (`POST`)
-    ```json
+    ```TypeScript
     {
         "user": number,
         "chatroom": number,
@@ -461,12 +457,10 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Response
     - Status : `200 ok`
 
-5\. model
-
-5-1\. find items
-- Endpoint : /invocations
+4-2\. catalog search
+- Endpoint : /catalog/invocations
 - Request (`POST`)
-    ```json
+    ```TypeScript
         {
             "user_id":number,
 	        "text": string //user query in raw text
@@ -474,7 +468,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     ```
 - Response
     - Status : `200 ok`
-    ```json
+    ```TypeScript
         {
             "user_id": number,
             "log_id": num
@@ -489,21 +483,21 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
         }
     ```
     - Status : `400`
-    ```json
+    ```TypeScript
         {
-            "Your query is not related to Fashion."
+            "errorMessage":"Your query is not related to Fashion."
         }
     ```
     - Status : `424`
-    ```json
+    ```TypeScript
         {
-            "GPT is not available, please turn it off."
+            "errorMessage":"GPT is not available, please turn it off."
         }
     ```
     - Status : `500`
-    ```json
+    ```TypeScript
         {
-            "Internal Server is not working."
+            "errorMessage":"Internal Server is not working."
         }
     ```
     
