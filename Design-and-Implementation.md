@@ -331,7 +331,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Response
   - Status : `200 OK`
 
-        ```TypeScript
+    ```TypeScript
         {
             "id": number,
             "user": number,
@@ -361,7 +361,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
                 }
             ]
         }
-        ```
+    ```
 
 
 3-3\. search item record
