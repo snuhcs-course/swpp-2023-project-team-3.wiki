@@ -254,7 +254,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Response
   - Status : `200 ok`
 
-        ```TypeScript
+    ```TypeScript
         {
             "id": number,
             "search_query_istory": List,
@@ -286,14 +286,15 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
                     }
                 )
         }
-        ```
+    ```
+    
   - Status : `404 Not Found`
 
-        ```TypeScript
+    ```TypeScript
         {
             "detail": "Not found."
         }
-        ```
+    ```
 
 3\. history
 
@@ -303,7 +304,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Response
   - Status : `200 OK`
 
-        ```TypeScript
+    ```TypeScript
         [
         {
             "id": number,
@@ -324,7 +325,8 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
             "timestamp": Date
         }
         ]
-        ```
+    ```
+
 3-2\. chat
 - Endpoint: /history/chat/\<chatroom id\>
 - Request (`GET`)
