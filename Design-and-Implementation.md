@@ -91,16 +91,16 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 | api/user/register | X | Create new user / Check if username and email etc exists | X | X |
 | api/user/login/ | X | Login | X | X |
 | api/user/logout/ | X | Log out | X | X |
-| api/user/token-check/<str:token> | Check if Token is available | X | X | X|
-| api/user/user_info/<str:pk> | Get User info | X | Edit User info | X |
+| api/user/token-check/\<str:token\> | Check if Token is available | X | X | X|
+| api/user/user_info/\<str:pk> | Get User info | X | Edit User info | X |
 | api/user/change-password/ | X | X | Edit User Password | X |
 | api/item/item-info/ | Get Item info | X | X | X |
-| api/history/detail/<str:user> | Get chatroom or search catalog | X | X | Delete chatroom or search catalog |
-| api/history/chat/<str:pk> | Get all the chatLog | X | X | X |
+| api/history/detail/\<str:user\> | Get chatroom or search catalog | X | X | Delete chatroom or search catalog |
+| api/history/chat/\<str:pk\> | Get all the chatLog | X | X | X |
 | api/history/search-item-record/ | X | Save Item Search Record | X | X |
 | api/history/chat-record/ | X | Save Chat Record | X | X |
 | api/history/search-record | X | Save Search Record | X | X |
-| api/history/item-click-view/<str:user> | Get Clicked Items | X | X | X |
+| api/history/item-click-view/\<str:user\> | Get Clicked Items | X | X | X |
 | api/chatbot/invocations | X | Chat init | X | X |
 | api/catalog/invocations | X | Search Items | X | X |
 
