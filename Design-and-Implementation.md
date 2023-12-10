@@ -768,7 +768,17 @@ Every component and module should be tested. In each sprint, we would test imple
 - Save Search Item: Calls test_saveSearch to save a search record, creates an item instance, sends a POST request to save search item records, validates the response status code (201).
 
 #### Coverage Information
-* In average, 65% is covered.
+| Name | Stmts | Miss | Cover |
+| --- | --- | --- | --- |
+| search/admin.py | 8 | 0 | 100% |
+| search/apps.py | 4 | 0 | 100% |
+| search/models.py | 42 | 1 | 98% |
+| search/serializers.py | 37 | 0 | 100% |
+| search/tests.py | 55 | 0 | 100% |
+| search/urls.py | 3 | 0 | 100% |
+| search/views.py | 86 | 13 | 85% |
+| --- | --- | --- | --- |
+| TOTAL | 235 | 14 | 94% |
 
 
     
