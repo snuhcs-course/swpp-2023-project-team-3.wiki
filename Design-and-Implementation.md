@@ -99,7 +99,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 | api/history/chat/\<str:pk\> | Get all the chatLog | X | X | X |
 | api/history/search-item-record/ | X | Save Item Search Record | X | X |
 | api/history/chat-record/ | X | Save Chat Record | X | X |
-| api/history/search-record | X | Save Search Record | X | X |
+| api/history/search-record/ | X | Save Search Record | X | X |
 | api/history/item-click-view/\<str:user\> | Get Clicked Items | X | X | X |
 | api/chatbot/invocations | X | Chat init | X | X |
 | api/catalog/invocations | X | Search Items | X | X |
@@ -109,7 +109,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 1-1\. register
 - Endpoint : /user/register
 - Request (`POST`)
-    ```json
+    ```TypeScript
     {
         "username": string,
         "email": string,
