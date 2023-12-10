@@ -780,44 +780,73 @@ Every component and module should be tested. In each sprint, we would test imple
 | --- | --- | --- | --- |
 | TOTAL | 235 | 14 | 94% |
 
-
     
 
 ### Frontend testing for React Native
- * A comprehensive testing plan for the React Native front-end will be established using a combination of **Jest** and **Detox**.
- * **Jest** will serve as the primary framework for unit testing, providing a robust and efficient environment for testing individual components, functions, and modules. It will ensure code reliability, facilitate test-driven development, and promote the detection of regression issues during development. 
- * **Detox**  will be employed for end-to-end testing to simulate real user interactions and scenarios, focusing on the verification of application functionality across various devices and platforms. 
- * This combination of Jest and Detox will enable us to maintain code quality, identify and address potential bugs, and deliver a resilient and user-friendly front-end that meets the highest standards of performance and functionality. 
+ * A comprehensive testing plan for the React Native front-end will be established using **Jest**.
+ * **Jest** will serve as the primary framework for unit testing, providing a robust and efficient environment for testing individual components, functions, and modules. It will ensure code reliability, facilitate test-driven development, and promote the detection of regression issues during development.  
+ * Jest will enable us to maintain code quality, identify and address potential bugs, and deliver a resilient and user-friendly front-end that meets the highest standards of performance and functionality. 
  * An example of the testing code is below. 
 
 ```javascript
-const { device, expect, element, by } = require('detox');
-import { init, installApp, cleanup } from 'detox';
+import React from 'react';
+import {render, screen, fireEvent} from '@testing-library/react-native';
+import {NavigationContainer} from '@react-navigation/native';
+import SignUpScreen from '../src/screens/UnAuthenticated/SignUpScreen';
 
-beforeAll(async () => {
-  await init();
-  await installApp();
-});
+const user = {
+  Email: 'test@email.com',
+  Username: 'testUser',
+  Password: 'testPassword',
+};
+jest.mock('react-native/Libraries/Alert/Alert', () => ({
+  alert: jest.fn(),
+}));
 
-describe('Login Screen', () => {
-  // Common setup using beforeEach or beforeAll can be defined here
-
-  it('should allow the user to log in', async () => {
-    // Any required setup code can be added here
-
-    await device.launchApp();
-
-    await element(by.id('usernameInput')).typeText('testuser');
-    await element(by.id('passwordInput')).typeText('testpassword');
-    await element(by.id('signInButton')).tap();
-
-    // Assertions to verify expected behavior can be added here
-    await expect(element(by.text('Welcome'))).toBeVisible();
+describe('SignUp success', () => {
+  jest.useFakeTimers();
+  it('snap shot', () => {
+    render(
+      <NavigationContainer>
+        <SignUpScreen />
+      </NavigationContainer>,
+    );
+    const json = screen.toJSON();
+    expect(json).toMatchSnapshot();
   });
-});
 
-afterAll(async () => {
-  await cleanup();
+  it('headers correctly', () => {
+    const {getByText} = render(
+      <NavigationContainer>
+        <SignUpScreen />
+      </NavigationContainer>,
+    );
+    const header = getByText('Create an Account');
+    expect(header).toBeDefined();
+  });
+
+  it('submits form', () => {
+    const {getAllByText, getByText} = render(
+      <NavigationContainer>
+        <SignUpScreen />
+      </NavigationContainer>,
+    );
+    const email = getAllByText('Email')[0];
+    const username = getAllByText('Username')[0];
+    const password = getAllByText('Password')[0];
+    const confirm_password = getAllByText('Confirm Password')[0];
+    fireEvent.changeText(email, user.Email);
+    fireEvent.changeText(username, user.Username);
+    fireEvent.changeText(password, user.Password);
+    fireEvent.changeText(confirm_password, user.Password);
+
+    const onSubmit = getByText('Create Account');
+    expect(onSubmit).toBeDefined();
+    expect(email).toBeDefined();
+    expect(username).toBeDefined();
+    expect(password).toBeDefined();
+    expect(confirm_password).toBeDefined();
+  });
 });
 ```
 
