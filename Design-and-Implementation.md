@@ -850,5 +850,58 @@ describe('SignUp success', () => {
 });
 ```
 
+#### Coverage Information
+|File    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
+| --- | --- | --- | --- | --- | --- | 
+| All files                   |   43.11 |    33.33 |   30.62 |   43.09 |                   |
+| TryOt                      |     100 |      100 |     100 |     100 |                   |
+|  App.tsx                   |     100 |      100 |     100 |     100 |                  | 
+| TryOt/src/components       |   35.71 |    31.57 |   22.22 |   35.71 |    |               
+|  BasicTextInput.tsx        |     100 |      100 |     100 |     100 |              |     
+|  BlackBasicButton.tsx      |     100 |       50 |     100 |     100 | 18        |        
+|  CatalogItem.tsx           |   33.33 |      100 |       0 |   33.33 | 13-19     |        
+|  ChatBubble.tsx            |    5.26 |        0 |       0 |    5.26 | 19-64         |    
+|  DismissKeyboardView.tsx   |     100 |      100 |     100 |     100 |      |             
+|  HashtagChip.tsx           |   66.66 |      100 |       0 |   66.66 | 11        |        
+|  ImageGridItem.tsx         |   33.33 |      100 |       0 |   33.33 | 13-19  |           
+|  LoadingAndError.tsx       |      50 |       50 |     100 |      50 | 20-21,26 |         
+|  QueryRefineModal.tsx      |      40 |      100 |      25 |      40 | 26-28,32-33,55    |
+|  RefinedQuery.tsx          |      20 |      100 |       0 |      20 | 18-30             |
+|  TextLikeButton.tsx        |     100 |      100 |     100 |     100 |                   |
+| TryOt/src/constants        |     100 |       50 |     100 |     100 |                   |
+|  design.ts                 |     100 |      100 |     100 |     100 |                   |
+|  dev.ts                    |     100 |       50 |     100 |     100 | 1                 |
+|  queryPlaceholders.ts      |     100 |      100 |     100 |     100 |        |           
+| TryOt/src/navigation       |   40.42 |     8.82 |   35.71 |   39.13 |      |             
+|  AppNavigator.tsx          |   81.25 |       75 |     100 |      80 | 25-29  |           
+|  AuthenticatedStack.tsx    |   10.71 |        0 |       0 |   10.71 | 31-101 |           
+| UnauthenticatedStack.tsx  |     100 |      100 |     100 |     100 |        |           
+| ...uthenticated/HistoryTab |    62.5 |       50 |   58.33 |      60 |          |         
+|  HistoryScreen.tsx         |   63.33 |       50 |   63.63 |   60.71 | 40-46,52,69-89    |
+|  HistoryTab.tsx            |      50 |      100 |       0 |      50 | 19                |
+| ...d/HistoryTab/components |   63.63 |      100 |   33.33 |      70 |     |              
+|  HistoryCell.tsx           |      50 |      100 |       0 |      50 | 12                |
+|  HistoryTabScreen.tsx      |   66.66 |      100 |      40 |      75 | 43-46 |             
+| ...s/Authenticated/HomeTab |   49.36 |    26.08 |   26.92 |      50 |    |               
+|  CatalogScreen.tsx         |   62.85 |       50 |   36.84 |   64.17 | ...42-144,160-197 |
+|  ChatScreen.tsx            |   52.77 |       50 |   35.71 |   52.94 | ...6,75-79,87-115  |
+|  HomeScreen.tsx            |      65 |       25 |   33.33 |   68.42 | 22,25-30,78-79    |
+|  ItemDetailScreen.tsx      |    6.66 |        0 |       0 |    6.66 | 29-114     |       
+| ...Authenticated/MyPageTab |    3.03 |        0 |       0 |    3.15 |             |      
+|  ChangePasswordScreen.tsx  |       2 |        0 |       0 |    2.04 | 17-87   |          
+|  MyPageScreen.tsx          |    2.12 |        0 |       0 |    2.27 | 25-141        |    
+|  MyPageTab.tsx             |      50 |      100 |       0 |      50 | 17                |
+| ...screens/Unauthenticated |   76.34 |    71.11 |   84.61 |   76.34 |       |            
+|  LoginScreen.tsx           |   73.52 |       75 |   83.33 |   73.52 | ...34,37,46-53,68 |
+|  SignUpScreen.tsx          |   77.96 |       68 |   85.71 |   77.96 | 59-78,106-107,122 |
+| TryOt/src/slices           |   13.33 |      100 |      25 |   13.33 |                   |
+|  user.ts                   |   13.33 |      100 |      25 |   13.33 | 25-42             |
+| TryOt/src/store            |     100 |      100 |     100 |     100 |                   |
+|  index.ts                  |     100 |      100 |     100 |     100 |                   |
+|  reducer.ts                |     100 |      100 |     100 |     100 |                  | 
+| TryOt/src/util             |   21.73 |    28.57 |      20 |   18.18 |       |            
+|  tryAxios.ts               |   71.42 |      100 |     100 |   66.66 | 25-27             |
+
+
 ## Integration 
 * All user stories should be covered.
