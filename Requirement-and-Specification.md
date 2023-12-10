@@ -139,7 +139,8 @@ There are [examples](https://jasoren.com/burberry-victorias-secret-tommy-hilfige
 
 
 ### 7.2.1 Initialize
-- Starting page
+| <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/Screens_Initialize.png?raw=true" width="43%"> | The starting page that shows Tryot Logo image.|
+|:---|---:|
 ### 7.2.2 Login
 | <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/login%20page.png?raw=true" width="75%"> | The starting screen where users can log in to the app or create an account.|
 |:---|---:|
@@ -167,7 +168,7 @@ Users can perform the following steps:<br/>
 |:--- |---:|
 
 ### 7.2.6 Sign Up Page
-| <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/signup%20page.png?raw=true" width="45%"> | Input : email, id, nickname, password, gender, age |
+| <img src="https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/Screens_SignUp.png?raw=true" width="43%"> | Input : email, username, password |
 |:--- |---:|
 
 ### 7.2.7 Chat Search Page 
