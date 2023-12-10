@@ -509,12 +509,11 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
         
 
 # ML/DL model Details
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/keyfeatures.png?raw=true)
 #### 1. Search Engine
-![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/searchEngine.png?raw=true)
 
-The user can search with abstract everyday natural language, be it 'back to school look' or 'Y2K style'. Then behind the scene, GPT converts this into directly queriable keywords that are more technically fashion-oriented and totally unambiguous, such as 'black velvet' and 'patterned wide-leg jeans'. The converted fashion terms are fed into OpenSearch, which computes their embedding and retrieves the most relevant clothing items in the database, based on the text-image aligned embedding space pre-computed by our FashionCLIP model.
+The user can search with abstract everyday natural language, be it 'back to school look' or 'Y2K style'. Then behind the scene, GPT converts this into directly queriable keywords that are more technically fashion-oriented and totally unambiguous, such as 'black velvet' and 'patterned wide-leg jeans'. Then we compute the text embeddings of converted fashion items, after which the most relevant clothing items in the database are retrieved, based on the text-image aligned embedding space pre-computed by our FashionCLIP model.
 #### 2. Chatbot Search 
-![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/chatbot.png?raw=true)
 
 To enhance user experience, Triot offers chatbot search as well. Users can switch between search bar mode and chatbot mode with the toggle button located in the home. Some of the key differences between using a chatbot and a search bar is that the former enables conversational search. That is, the previous query inputs are stored in 'memory' and users can gradually direct their conversation to get more accurate search inputs.
 
@@ -528,7 +527,7 @@ Below is an example of formatted prompt we feed into our GPT model.
 Prompt after formatting:
 System: 
             You are a helpful and friendly chatbot designed to help humans with shopping the fashion items they want.
-            The human will talk to you to in the hope that you will suggest detailed and concrete fashion items that suits his/her needs.
+            The human will talk to you in the hope that you will suggest detailed and concrete fashion items that suits his/her needs.
             Your output should be of a json format as follows.
             
 System: The output should be a markdown code snippet formatted in the following schema, including the leading and trailing "```json" and "```":
@@ -537,20 +536,27 @@ System: The output should be a markdown code snippet formatted in the following 
 {
         "answer": string  // Answer to the human's question. This is the only part that will be visible to the human.
         "summary": string  // A short phrase that can encapsulate what the human wants
-        "fashion_items": list  // list of fashion items generated in your answer above to the human. separated by commas, surrounded with brackets
+        "fashion_items": list  // list of fashion items generated in your answer above to the human. separated by commas, surrounded with brackets.
 }
 ```
 System: 
-            Don't suggest fashion item types outside of coats, denims, dresses, jackets, knitwear, skirt, tops and trousers.
+            Never give an answer if the user asks you questions other than Fashion domain!
             Your output should always be of a json format with the three keys "answer", "summary" and "fashion_items" as specified below, no matter the human input.
             Do not output anything other than the specified json markdown snippet code.
             You must output following the specified json format.
-        
-Human: What should I wear for my birthday? Give me some recommendations
-AI: 
-
+            The fashion item suggestions you give to the user:
+            - will be used to search our fashion database (Farfetch).
+            - Our Farfetch dataset only includes women's fashion items in the following categories: coats, denims, dresses, jackets, knitwear, skirts, tops, or trousers.
+            - Prioritize general and relatable fashion items available on Farfetch; avoid specific brand names.
+            - Exclude items that do not exist on Farfetch, fall outside the specified categories, or are not women's clothing for user relevance.
+            - The goal is to provide practical and relevant fashion suggestions 
+Human: Im going out on a date with my boyfriend, what should i wear
+AI: {"answer": "For a date, you might want to consider wearing a floral midi dress, a denim jacket, and ankle boots.", "summary": null, "fashion_items": ["floral midi dress", "denim jacket", "ankle boots"]}
 > Finished chain.
 ````
+```bash
+AI: {"answer": "For a date, you might want to consider wearing a floral midi dress, a denim jacket, and ankle boots.", "summary": null, "fashion_items": ["floral midi dress", "denim jacket", "ankle boots"]}
+```
 #### 3. ML Dataset
 We use data crawled from [FarFetch](farfetch.com) as the dataset. They are displayed as shoppable items in our shopping catalogue, and in turn used at inference time with FashionCLIP as well.
 
@@ -569,43 +575,63 @@ The corresponding row in file dresses_description.csv is:
 ## GPT response example
 We have conducted both quantitative and qualitative comparison between natural language query examples and their GPT-refined counterparts.
 
-Below shows the prompt we fed into our GPT `text-davinci-003` model, the query and its corresponding output.
+Below shows the prompt we fed into our GPT `gpt-3.5-turbo-instruct` model, the query and its corresponding output.
 
 ```python
-query = "dark academia"
-prompt = '''
-        [SYSTEM]: Develop upon user's input query and output relevant but more detailed, concrete and diverse fashion items.
-        Do not output anything other than the list of fashion items.
-        Depending on context, limit your output fashion item types within coats, denims, dresses, jackets, knitwear, skirt, tops and trousers.
-        [SYSTEM]: If user query is a specific fashion item, you should return fashion items of the same type.
-        [SYSTEM]: If user query is abstract, you outputs should encapsulate the essense and the style of the query.
-        [SYSTEM]: If user query is totally fashion-irrelevant, you should still return fashion items while trying hard to relate to the query.
-        [SYSTEM]: Even when the user query is impossible to understand, you should still output a list of fashion items at the expense of relevance to query.
-        [USER]: Timeless elegance in fashion
-        [ASSISTANT]: Timeless Trench Coat, Structured Denim Jacket, Floral Print Midi Dress, Oversized Cashmere Knit Sweater, Pleated Hobble Skirt, Embellished Chiffon Blouse
-        [USER]: Striped T-shirt
-        [ASSISTANT]: striped short-sleeved T-shirt, striped long sleeve top, striped long-sleeved cropped T-shirt
-        Your output must be only a list of fashion items related to users query separated by commas, each more than 4 words and less than 70 tokens.
-        Don't say unnecessary things like "Sorry, I don't understand.".
-        ''' \
-        f"[USER]: {query}" \
-        "[ASSISTANT]:"
+prompt = '''[SYSTEM]: Your model is tasked with two primary goals: Classification and Fashion Translation.
 
-response = openai.Completion.create(
-                model="text-davinci-003",
-                prompt=prompt,
-                max_tokens=50,
-                temperature=1,
-                n=1
-                )
-print(response.choices[0].text.strip())
+1. Classification:
+    - Determine whether the user input is fashion-relevant.
+    - Output 1 for explicit fashion queries and also for seemingly abstract words that can be translated into fashion items; otherwise, output 0.
+    - Precision in classification is crucial for meaningful responses.
+
+2. Fashion Translation:
+    - Translate the user input into a list of fashion items if the classification result is 1.
+    - Include similar items for specific fashion mentions.
+    - For abstract queries, capture the essence and style realistically.
+    - Ensure the list reflects current fashion trends from Farfetch and is free from overly imaginative items.
+    Important Note:
+        - The generated list will be used to search our fashion database (Farfetch).
+        - Our Farfetch dataset only includes women's fashion items in the following categories: coats, denims, dresses, jackets, knitwear, skirts, tops, or trousers.
+        - Prioritize general and relatable fashion items available on Farfetch; avoid specific brand names.
+        - Exclude items that do not exist on Farfetch, fall outside the specified categories, or are not women's clothing for user relevance.
+        - The goal is to provide practical and relevant fashion suggestions aligned with Farfetchs inventory, enhancing the user's fashion experience.
+
+Output Format:
+    - Response format: [Classification Result], Fashion Item 1, Fashion Item 2, ...
+    - Classification Result: 1 for fashion-relevant, 0 for not.
+    - Each fashion item should be descriptive (more than 4 words, less than 70 tokens).
+    - Adhering strictly to this format is vital for clarity and consistency.
+
+Avoid Unnecessary Information:
+    - Exclude phrases like 'Sorry, I don't understand.'
+    - Keep the response focused on fashion-related content.
+
+Examples:
+
+[USER]: Timeless elegance in fashion
+[ASSISTANT]: 1, Timeless Trench Coat, Structured Denim Jacket, Floral Print Midi Dress, Oversized Cashmere Knit Sweater, Pleated Hobble Skirt, Embellished Chiffon Blouse
+
+[USER]: Striped T-shirt
+[ASSISTANT]: 1, Striped Short-Sleeved T-shirt, Striped Long Sleeve Top, Striped Long-Sleeved Cropped T-shirt
+
+[USER]: Astronomy and celestial phenomena
+[ASSISTANT]: 0
+
+[USER]: Taylor Swift
+[ASSISTANT]: 1, Textured Silver Sequin Dress, Mesh Ruffles Frill Blouse, Distressed Skinny Denim Jeans, Layered Tulle Textured Skirts
+
+Ensure precise classification and offer practical fashion suggestions to enhance the user's experience with the fashion database.
+'''
+query = "dark academia"
+print(gpt.get_response(query).choices[0].text.strip())
 ```
 ```bash
 Houndstooth Cashmere Jacket, Textured Tweed Blazer, Herringbone Wool Blazer, Tan Wide Leg Trousers, Burgundy Polo Neck Jumper, Tartan Check Skirt.
 ```
 ## Comparison between original and GPT-refined queries
 ### Quantitative Approach
-Likewise, for the list of example queries of three categories&mdash;`abstract.txt`, `nonabstract.txt`, `random.txt`&mdash;we have generated their corresponding GPT-refined queries for comparison. Each category is made up of 50 queries.
+Likewise, for the list of example queries of two categories&mdash;`abstract.txt`, `nonabstract.txt`&mdash;we have generated their corresponding GPT-refined queries for comparison. Each category is made up of 50 queries.
 ```
 # abstract.txt
 "Timeless elegance in fashion"
@@ -613,100 +639,40 @@ Likewise, for the list of example queries of three categories&mdash;`abstract.tx
 # nonabstract.txt
 "Black leather biker jacket"
 ...
-# random.txt
-"Best hiking trails in the Rockies"
-...
 ```
 For each query, GPT returns a list of around 6 to 7 relevant fashion items.
 ```
-# gpt-davinci-abstract.txt
+# gpt-3.5-turbo-instruct-abstract.txt
 1: Timeless Trench Coat, Structured Denim Jacket, Floral Print Midi Dress, Oversized Cashmere Knit Sweater, Pleated Hobble Skirt, Embellished Chiffon Blouse
 ...
-# gpt-davinci-nonabstract.txt
+# gpt-3.5-turbo-instruct-nonabstract.txt
 1: Black Leather Motorcycle Jacket, Slim-Fit Black Leather Biker Jacket, Quilted Leather Biker Jacket, Double Buckle Leather Biker Jacket, Cropped Leather Biker Jacket.
 ...
-# gpt-davinci-random.txt
-1: Oversize Weatherproof Down Jacket, Stretchy Rugged Denim Jeans, Hiking High Ankle Boots, Sleeveless Fleece Vest, Lightweight Jogger Pants, Breathable Quick-dry T-shirt
 ```
 Then we compute `top_five_similarity` for each queries.
 ```python
-def get_similarity(query):
+def get_top_five_similarity(query):
     # Encode the query text to get a text embedding
-    text_embedding = fclip.encode_text([query], 32)[0]
-
-    # Compute similarities between the text embedding and image embeddings
+    text_embedding = encode_text(query)
+    
+    item_df, image_embeddings = load_imgVector()
+    image_embeddings = image_embeddings/np.linalg.norm(image_embeddings, ord=2, axis=-1, keepdims=True)
+    text_embedding = text_embedding/np.linalg.norm(text_embedding, ord=2, axis=-1, keepdims=True)
+    
     similarities = np.dot(text_embedding, image_embeddings.T)
 
-    # Get the indices of the objects sorted by similarity
-    sorted_indices = np.argsort(similarities)[::-1]
+    id_sim_set = item_df[["id"]]
+    id_sim_set = id_sim_set.assign(sim=similarities[0])
 
-    top_five_similarity = np.mean(similarities[sorted_indices][:5])
+    id_sim_set.sort_values(by='sim', ascending=False, ignore_index=True, inplace=True)
+    
+    return np.array(id_sim_set["sim"][:5]).mean()
 ```
-```python
-summary_df[['Top Five Similarity']]
-```
-<div>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Query Type</th>
-      <th>Top Five Similarity</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>Abstract</td>
-      <td>0.251883</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>Non-Abstract</td>
-      <td>0.308168</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>Random</td>
-      <td>0.158722</td>
-    </tr>
-  </tbody>
-</table>
-</div>
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/abstract_top_five_sim.jpg?raw=true)
+![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/nonabstract_top_five_sim.jpg?raw=true)
 
-```python
-davinci_summary_df[['Top Five Similarity']]
-```
-<div>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Query Type</th>
-      <th>Top Five Similarity</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>Abstract</td>
-      <td>0.320146</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>Non-Abstract</td>
-      <td>0.311109</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>Random</td>
-      <td>0.308157</td>
-    </tr>
-  </tbody>
-</table>
-</div>
 
-We can observe that GPT-refining is effective in making queries more concrete and fashion-relevant especially for the case of abstract and random queries. The gain in `Top Five Similarity` metric is 27%, 0.95%, and 94% for `Abstract`, `Non-Abstract`, and `Random` categories, respectively.
+We can observe that GPT-refining is effective in making queries more concrete and fashion-relevant especially for the case of abstract queries.
 
 # Testing Plan
 For testing, we decided to use BDD(Behavior-Driven-Design). 
