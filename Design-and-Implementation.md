@@ -245,34 +245,6 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
             "token": string
         }
         ```
-1-7\. delete account
-- Endpoint : /user/delete-account
-- Request (`post`)
-    ```TypeScript
-        header {
-            Authorization : "Token YOUR_TOKEN_GOES_HERE"
-        }
-
-        body{
-            "user_id" : number
-        }
-    ```
-- Response
-    - Status : `200 ok`
-    - Status : `400_BAD_REQUEST`
-
-        ```TypeScript
-        {
-            "error": string
-        }
-        ```
-    - Status : `405_BAD_REQUEST`
-
-        ```TypeScript
-        {
-            "error": "Invalid request method"
-        }
-        ```
     
 2\. item
 
@@ -327,7 +299,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 
 3-1\. query history
 - Endpoint: /history/detail/\<user id\>
-- Request: `GET`
+- Request (`GET`)
 - Response
   - Status : `200 OK`
 
@@ -355,7 +327,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
         ```
 3-2\. chat
 - Endpoint: /history/chat/\<chatroom id\>
-- Request: `GET`
+- Request (`GET`)
 - Response
   - Status : `200 OK`
 
@@ -392,9 +364,8 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
         ```
 
 
-
 3-3\. search item record
-- Endpoint : /history/search-item-record
+- Endpoint : /history/search-item-record/
 - Request (`POST`)
     ```TypeScript
         {
@@ -408,7 +379,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     - Status : `400 Bad Request`
 
 3-4\. chat record
-- Endpoint : /history/chat-record
+- Endpoint : /history/chat-record/
 - Request (`POST`)
     ```TypeScript
         {
@@ -431,7 +402,19 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     - Status : `400 Bad Request`
 
 3-5\. search record
-- Endpoint : /history/search-record
+- Endpoint : /history/search-record/
+- Request (`POST`)
+
+    ```TypeScript
+        {
+            "user": number,
+            "items" : String[],
+            "query" : String,
+            "gpt_query1" : String | null,
+            "gpt_query1" : String | null,
+            "gpt_query1" : String | null,
+        }
+    ```
 - Response
     - Status : `201 ok`
 
@@ -443,7 +426,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     ```
 
 3-6\. item click view
-- Endpoint : /history/item-click-view\<user id\>
+- Endpoint : /history/item-click-view/\<user id\>
 - Response
     - Status : `200 ok`
 
@@ -514,7 +497,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
         }
     ```
     - Status : `500`
-    
+
     ```TypeScript
         {
             "errorMessage":"Internal Server is not working."
