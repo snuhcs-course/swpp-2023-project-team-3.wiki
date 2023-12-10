@@ -551,7 +551,7 @@ System:
             - Exclude items that do not exist on Farfetch, fall outside the specified categories, or are not women's clothing for user relevance.
             - The goal is to provide practical and relevant fashion suggestions 
 Human: Im going out on a date with my boyfriend, what should i wear
-AI: {"answer": "For a date, you might want to consider wearing a floral midi dress, a denim jacket, and ankle boots.", "summary": null, "fashion_items": ["floral midi dress", "denim jacket", "ankle boots"]}
+AI:
 > Finished chain.
 ````
 ```bash
