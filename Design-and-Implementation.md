@@ -6,6 +6,7 @@
 | 2023.11.05 | ver 1.2 | update backend details & api |
 | 2023.11.19 | ver 1.3 | update backend unit test details |
 | 2023.12.03 | ver 1.4 | update api docs |
+| 2023.12.10 | ver 1.5 | finalize Docs |
 
 # System Architecture
 ![](https://github.com/snuhcs-course/swpp-2023-project-team-3/blob/main/docs/images/backendArchitectureHorizontal_new.png?raw=true)
@@ -92,21 +93,16 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 | api/user/logout/ | X | Log out | X | X |
 | api/user/token-check/<str:token> | Check if Token is available | X | X | X|
 | api/user/user_info/<str:pk> | Get User info | X | Edit User info | X |
-| api/user/change-password | X | X | Edit User Password | X |
-| api/user/delete-account | X | X | Delete User Account | X |
-| api/item/item-info | Get Item info | X | X | X |
-| api/search/catalog/ | Get Items | X | X | X |
-| api/search/chatbot/ | Get Items and gpt answer | X | X | X |
-| api/history/ | Get search history | X | X | X |
-| api/history/detail | Get chatroom or search catalog | X | X | Delete chatroom or search catalog |
-| api/history/chat/ | X | Save Chat | X | X |
-| api/history/search-item-record | X | Item Search Record | X | X |
-| api/history/chat-record | X | Search Chat Record | X | X |
-| api/history/search-record | X | Search Record | X | X |
- api/history/item-click-view/ | X | Get Clicked Items | X | X |
- | api/chatbot/invocations | X | Chat init | X | X |
+| api/user/change-password/ | X | X | Edit User Password | X |
+| api/item/item-info/ | Get Item info | X | X | X |
+| api/history/detail/<str:user> | Get chatroom or search catalog | X | X | Delete chatroom or search catalog |
+| api/history/chat/<str:pk> | Get all the chatLog | X | X | X |
+| api/history/search-item-record/ | X | Save Item Search Record | X | X |
+| api/history/chat-record/ | X | Save Chat Record | X | X |
+| api/history/search-record | X | Save Search Record | X | X |
+| api/history/item-click-view/<str:user> | Get Clicked Items | X | X | X |
+| api/chatbot/invocations | X | Chat init | X | X |
 | api/catalog/invocations | X | Search Items | X | X |
-
 
 1\. user 
 
