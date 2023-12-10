@@ -121,6 +121,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     ```
 - Response
     - Status : `200 ok`
+
         ```TypeScript
         {
             "id": number,
@@ -144,6 +145,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     ```
 - Response
     - Status : `200 ok`
+
         ```TypeScript
         {
             "id": number,
@@ -166,6 +168,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     ```
 - Response
     - Status : `200 ok`
+
         ```TypeScript
         {
             "message": "Successfully logged out."
@@ -177,6 +180,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Request (`GET`)
 - Response
     - Status : `200 ok`
+
         ```TypeScript
         {
             "id": number,
@@ -193,6 +197,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Request (`GET`)
 - Response
     - Status : `200 ok`
+
         ```TypeScript
         {
             "id": number,
@@ -219,6 +224,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     ```
 - Response
     - Status : `400_BAD_REQUEST`
+
         ```TypeScript
         {
             "old_password": {
@@ -227,6 +233,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
         }
         ```
     - Status : `200 ok`
+
         ```TypeScript
         {
             "id": number,
@@ -253,12 +260,14 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Response
     - Status : `200 ok`
     - Status : `400_BAD_REQUEST`
+
         ```TypeScript
         {
             "error": string
         }
         ```
     - Status : `405_BAD_REQUEST`
+
         ```TypeScript
         {
             "error": "Invalid request method"
@@ -272,6 +281,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Request (`GET`)
 - Response
   - Status : `200 ok`
+
         ```TypeScript
         {
             "id": number,
@@ -306,6 +316,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
         }
         ```
   - Status : `404 Not Found`
+
         ```TypeScript
         {
             "detail": "Not found."
@@ -319,6 +330,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Request: `GET`
 - Response
   - Status : `200 OK`
+
         ```TypeScript
         [
         {
@@ -346,6 +358,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Request: `GET`
 - Response
   - Status : `200 OK`
+
         ```TypeScript
         {
             "id": number,
@@ -409,6 +422,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     ```
 - Response
     - Status : `201 ok`
+
     ```TypeScript
         {
             "chatroom_id" : int,
@@ -420,6 +434,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Endpoint : /history/search-record
 - Response
     - Status : `201 ok`
+
     ```TypeScript
         {
             "user_id" : int, 
@@ -431,6 +446,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
 - Endpoint : /history/item-click-view\<user id\>
 - Response
     - Status : `200 ok`
+
     ```TypeScript
         [
             {
@@ -468,6 +484,7 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
     ```
 - Response
     - Status : `200 ok`
+
     ```TypeScript
         {
             "user_id": number,
@@ -483,18 +500,21 @@ Rectangle stands for an entity set, PK stands for primary key, and FK stands for
         }
     ```
     - Status : `400`
+
     ```TypeScript
         {
             "errorMessage":"Your query is not related to Fashion."
         }
     ```
     - Status : `424`
+
     ```TypeScript
         {
             "errorMessage":"GPT is not available, please turn it off."
         }
     ```
     - Status : `500`
+    
     ```TypeScript
         {
             "errorMessage":"Internal Server is not working."
